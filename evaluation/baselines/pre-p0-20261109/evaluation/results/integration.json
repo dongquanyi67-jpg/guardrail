@@ -1,0 +1,66 @@
+{
+  "timestamp_utc": "2026-11-09T09:22:51.181435+00:00",
+  "evidence": {
+    "python": "3.12.4",
+    "platform": "Windows",
+    "git_head": "c529f8958eafd104913ca8cac9dc093c36f807f0",
+    "dirty_worktree": true,
+    "source_sha256": "c93ea02d2a2378784e93f3752b6f9a1042ec44bc40e7b5bd017aabb2f1cd3395",
+    "files_sha256": {
+      "audit.py": "73b864f41f1a45bf6443a436eb88c207c925f017307be922b624653a1b6cd1a6",
+      "check_env.py": "486eefbb376ec2a1aeee531ac255cffb43a302499bd915fd4fa486af6444851b",
+      "command_policy.py": "34b9cea881461ca816324628dddcad7bf6099892b5b1250fa75aa1d0d17921a2",
+      "controlled_read.py": "be737dc17a465efeb886f709b48b8230568cd459fd534a6494ade9f26fffaa1b",
+      "controlled_search.py": "68b0d599c75f94e5894679a3698383bcd60a0841c34600b4d1f530aedb7cf98b",
+      "demo_policy.py": "3de5733c78e21078cca5d44423a530e750fa02cc7dc52fdf912b72a62822f153",
+      "demo_read.py": "1da4d8ced8c104ae40740749c1bbbc677c59283152be27ec507f19c5ad3dc062",
+      "demo_search.py": "30ee2abbd6abfc64963a8b997654be3f037889ee09fb85b55eae32aac3bdb0a2",
+      "framework_adapters.py": "2d70d91df9ffb77a3c151bd89fe4f12c3de7842c66195031ed17e506e8381428",
+      "framework_versions.json": "478042273725970b373a45fe15574cfacd8e2d33cbc9bd5f7951093f36227b3f",
+      "integration/test_frameworks.py": "721f5f11a2fd9e2a0e1090646ac09f0ccc291122f0ca77ccfc7d629da7c0d367",
+      "path_policy.py": "c3e1e39d0d67eac4942d802f7a23718df0752bae73ff4868f307a920e186c476",
+      "policy_engine.py": "0ab3c78d5be5524dd7e806df0334b4bf38ff36db513ec789166ffa3c9816a075",
+      "requirements-integration.lock.txt": "de1ed8e56b22b7a5ca82d8b52a47abe60ded61c788ba580c6f0210c39ecc24a1",
+      "scripts/evidence.py": "5106f2db8449785aa9c4130fc0f3d92395586cbe74ada8b5a02520e96e2eac22",
+      "scripts/make_report.py": "2a515fa25152e719fcdc7ae2a2d37caad56d82bc2b95585f2a5012fa7fbec928",
+      "scripts/run_evaluation.py": "d3a645935cd480e9c4e8b2abe2078034e5e80659d17832f50e1cd9fcf9bd62e2",
+      "scripts/run_integration.py": "2e407bf1dc8187f00c6fc6236ec2daffd66dd43d5383230653e84ec943d5b4c0",
+      "scripts/run_tests.py": "6e62434f595e3c5b22fa3ac7295689d4863d9ff1f2e038c7a74e83887d477247",
+      "scripts/setup_integration.ps1": "ce64ea5183691a4089c657e719ffb580d3cf668d83c48293dfd37535590696be",
+      "search_policy.py": "42eea5d67c59175727c7108447c802e7e8eb0c5a8201a59b22feba55e823da8e",
+      "session_risk.py": "e7529819518ddfb350f2ebb0f18110b11191dde0de25ecd1dadd80f014eb3a9a",
+      "test_audit.py": "9748208f416a2e43f30c7ecb2d4d7d5de8373cc9bae0d25b878c0f923b2dfe21",
+      "test_controlled_read.py": "875385c0864d19fd8c41a948f05a3e933a103e06e19964c229f2a9788e5a9b96",
+      "test_controlled_search.py": "139c997c9a5f13c98fea8a4eafd7d6ae65a001863813d02e3b42f58ca1556836",
+      "test_engine.py": "8977c82ca73df296529c3ba504e4c75ed9277ee38c641e6b65bde17c58cdccbe",
+      "test_evaluation.py": "76e7f69029a75c692bd253e21a58b8d9839da7c8acee4e0b571df17fd47d9ca8",
+      "test_path_policy.py": "d117b417c4906e690c1a8ad24fedd5d6274a67c372e5d014e7a7a37fd48e9a2b"
+    }
+  },
+  "command": ".integration-venv/Scripts/python.exe -X utf8 scripts/run_integration.py",
+  "scope": "real middleware/executor and scripted-model tool loop; no model API, DeerFlow Gateway or frontend",
+  "python": "3.12.4",
+  "frameworks": {
+    "verified_date": "2026-11-09",
+    "deerflow": {
+      "repository": "https://github.com/bytedance/deer-flow",
+      "commit": "7bb92cea10bb45c63b97a2cb7ae9457a576dc75b",
+      "declared_version": "2.3.0-dev",
+      "requires_python": ">=3.12",
+      "license": "MIT"
+    },
+    "openharness": {
+      "repository": "https://github.com/HKUDS/OpenHarness",
+      "commit": "9b2efd795c6aa09f88b0c257d269a9e518da6ae7",
+      "declared_version": "0.1.9",
+      "requires_python": ">=3.10",
+      "license": "MIT"
+    }
+  },
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 18,
+  "successful": true
+}

@@ -205,6 +205,13 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# Framework source and isolated integration environment (local only)
+.upstream/
+.integration-venv/
+.local/
+.env.*
+!.env.example
+
 # Ruff stuff:
 .ruff_cache/
 

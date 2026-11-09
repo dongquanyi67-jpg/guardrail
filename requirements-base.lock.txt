@@ -1,0 +1,3 @@
+# No third-party runtime dependencies. Pin the environment bootstrap tools.
+pip==22.0.4
+setuptools==58.1.0

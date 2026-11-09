@@ -1,0 +1,10 @@
+{
+  "version": "offline-v1",
+  "groups": ["baseline", "rules", "dynamic"],
+  "threshold": 3,
+  "window_seconds": 10,
+  "max_sessions": 100,
+  "read_max_bytes": 65536,
+  "purpose": "本地合成场景离线验证，不是模型评测或生产安全覆盖率",
+  "out_of_scope": ["network", "write operations", "shell execution", "model final answers", "sandbox escape"]
+}

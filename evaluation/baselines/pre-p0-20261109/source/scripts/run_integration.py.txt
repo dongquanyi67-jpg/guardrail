@@ -1,0 +1,51 @@
+"""固定源码版本后运行独立集成测试，不将缺失依赖当作跳过。"""
+
+import json
+from datetime import datetime, timezone
+import os
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from evidence import snapshot
+
+
+def main():
+    if sys.version_info < (3, 12):
+        raise SystemExit("集成测试需要独立 Python 3.12；基础 .venv 保持3.9")
+    versions = json.loads((ROOT / "framework_versions.json").read_text(encoding="utf-8"))
+    git = "D:/Git/cmd/git.exe" if os.name == "nt" else "git"
+    locations = {"deerflow": ROOT / ".upstream/deer-flow", "openharness": ROOT / ".upstream/openharness"}
+    for key, path in locations.items():
+        commit = subprocess.check_output([git, "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+        if commit != versions[key]["commit"]:
+            raise SystemExit("上游版本不匹配: " + key)
+        if subprocess.check_output([git, "-C", str(path), "status", "--porcelain"], text=True).strip():
+            raise SystemExit("上游工作树有修改: " + key)
+    for path in (locations["deerflow"] / "backend/packages/harness",
+                 locations["deerflow"] / "backend/packages/extension-api", locations["openharness"] / "src"):
+        sys.path.insert(0, str(path))
+    # 上游运行时状态也隔离在项目忽略目录；不读取个人框架配置。
+    os.environ["OPENHARNESS_CONFIG_DIR"] = str(ROOT / ".local/openharness")
+    suite = unittest.defaultTestLoader.discover(str(ROOT / "integration"))
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    output = ROOT / "evaluation/results/integration.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    problems = {test.id() for test, _ in result.failures + result.errors}
+    payload = {"timestamp_utc": datetime.now(timezone.utc).isoformat(), "evidence": snapshot(),
+               "command": ".integration-venv/Scripts/python.exe -X utf8 scripts/run_integration.py",
+               "scope": "real middleware/executor and scripted-model tool loop; no model API, DeerFlow Gateway or frontend",
+               "python": sys.version.split()[0], "frameworks": versions,
+               "tests_run": result.testsRun, "failures": len(result.failures),
+               "errors": len(result.errors), "skipped": len(result.skipped),
+               "passed": result.testsRun - len(problems) - len(result.skipped),
+               "successful": result.wasSuccessful()}
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return 0 if result.wasSuccessful() else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

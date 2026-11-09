@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "scope": "Windows x64 pinned reproduction; POSIX validation is pending",
+  "base": {
+    "python_version": "3.9.13",
+    "implementation": "CPython",
+    "architecture_bits": 64,
+    "system": "Windows",
+    "requirements": "requirements-base.lock.txt"
+  },
+  "integration": {
+    "python_version": "3.12.4",
+    "implementation": "CPython",
+    "architecture_bits": 64,
+    "system": "Windows",
+    "requirements": "requirements-integration.lock.txt"
+  },
+  "observed_git_version": "2.56.0.windows.4"
+}

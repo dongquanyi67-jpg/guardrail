@@ -1,0 +1,38 @@
+param(
+    [string]$Python312 = 'E:\Anaconda\python.exe',
+    [string]$Git = 'D:\Git\cmd\git.exe',
+    [string]$Proxy = 'http://127.0.0.1:7897'
+)
+$ErrorActionPreference = 'Stop'
+$projectRoot = Split-Path -Parent $PSScriptRoot
+Set-Location -LiteralPath $projectRoot
+$versions = Get-Content -Raw -Encoding UTF8 framework_versions.json | ConvertFrom-Json
+$gitOptions = @('-c', "http.proxy=$Proxy", '-c', 'http.version=HTTP/1.1', '-c', 'http.sslBackend=openssl')
+foreach ($entry in @(@('deerflow', 'deer-flow'), @('openharness', 'openharness'))) {
+    $key = $entry[0]
+    $destination = Join-Path $projectRoot ('.upstream/' + $entry[1])
+    $specification = $versions.$key
+    if (-not (Test-Path -LiteralPath $destination)) {
+        & $Git @gitOptions clone --depth 1 --filter=blob:none --sparse $specification.repository $destination
+        if ($LASTEXITCODE -ne 0) { throw "Clone failed: $key" }
+    }
+    $upstreamChanges = & $Git -C $destination status --porcelain
+    if ($LASTEXITCODE -ne 0 -or $upstreamChanges) { throw "Invalid or dirty upstream directory: $destination" }
+    & $Git @gitOptions -C $destination fetch --depth 1 origin $specification.commit
+    if ($LASTEXITCODE -ne 0) { throw "Fetch failed: $key" }
+    & $Git @gitOptions -C $destination checkout --detach $specification.commit
+    if ($LASTEXITCODE -ne 0) { throw "Checkout failed: $key" }
+    if ($key -eq 'deerflow') {
+        & $Git @gitOptions -C $destination sparse-checkout set backend/packages/harness backend/packages/extension-api
+    } else {
+        & $Git @gitOptions -C $destination sparse-checkout set src
+    }
+    if ($LASTEXITCODE -ne 0) { throw "Sparse checkout failed: $key" }
+}
+if (-not (Test-Path -LiteralPath '.integration-venv/Scripts/python.exe')) {
+    & $Python312 -m venv .integration-venv
+    if ($LASTEXITCODE -ne 0) { throw 'Could not create integration venv' }
+}
+& ./.integration-venv/Scripts/python.exe -m pip install --proxy $Proxy --requirement requirements-integration.lock.txt
+if ($LASTEXITCODE -ne 0) { throw 'Could not install locked dependencies' }
+Write-Output 'Ready. Base .venv unchanged. Run scripts/run_integration.py next.'

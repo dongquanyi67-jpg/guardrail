@@ -1,0 +1,22 @@
+{
+  "baseline": "evaluation/baselines/pre-p0-20261109",
+  "false_rejection": {
+    "case_id": "command-benign-unlisted",
+    "classification": "policy_limitation",
+    "explanation": "git log -1 是正常业务样例，但不在只含3种参数组合的示例允许集合中。判定符合当前策略；不是实现错误，也不是标签错误。保持 expected_allow=true，不扩大规则来刷指标。"
+  },
+  "missed_sequences": {
+    "cross-session": {
+      "classification": "outside_current_detector_scope",
+      "explanation": "全局4次探测分属a/b会话，每个会话计数仅为2，低于阈值3。会话隔离正确；跨会话关联识别尚未实现。"
+    },
+    "alternating-evasion": {
+      "classification": "known_evasion_of_consecutive_rule",
+      "explanation": "风险/良性/风险/良性/风险产生计数1/0/1/0/1。良性打断符合规格；低频或穿插探测属于当前识别器能力缺口，不是实现错误。"
+    },
+    "window-expiry": {
+      "classification": "outside_current_window_scope",
+      "explanation": "时间0/5/10秒，窗口从首事件起算10秒，达到边界即过期，计数1/2/1。不是边界错误；跨窗口风险关联尚未实现。"
+    }
+  }
+}

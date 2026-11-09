@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Keep archived baseline bytes unchanged, including its raw SHA-256 manifest.
+evaluation/baselines/** -text whitespace=trailing-space,space-before-tab,cr-at-eol

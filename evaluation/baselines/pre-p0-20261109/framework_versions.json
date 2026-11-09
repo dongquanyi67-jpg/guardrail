@@ -1,0 +1,17 @@
+{
+  "verified_date": "2026-11-09",
+  "deerflow": {
+    "repository": "https://github.com/bytedance/deer-flow",
+    "commit": "7bb92cea10bb45c63b97a2cb7ae9457a576dc75b",
+    "declared_version": "2.3.0-dev",
+    "requires_python": ">=3.12",
+    "license": "MIT"
+  },
+  "openharness": {
+    "repository": "https://github.com/HKUDS/OpenHarness",
+    "commit": "9b2efd795c6aa09f88b0c257d269a9e518da6ae7",
+    "declared_version": "0.1.9",
+    "requires_python": ">=3.10",
+    "license": "MIT"
+  }
+}
