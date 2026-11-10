@@ -1,20 +1,21 @@
 # 项目进度
 
-更新日期：2026-11-09（Asia/Shanghai）。本文件只记录当前仓库的可核验事实。
+更新日期：2026-11-10（Asia/Shanghai）。本文件只记录当前仓库的可核验事实。
 总体安排与约束见 [PROJECT_PLAN.md](PROJECT_PLAN.md)。历史文档数字不作为当前成果。
 
 ## 当前状态
 
-资源/故障验收矩阵与Gateway路径映射接入方案已整理；前者对应已有测试，后者仍为待实现契约，本轮未部署Gateway。
+限定Windows演示配置下的真实Gateway HTTP装配已验证；使用原生应用/认证/RBAC/HITL/运行管理和真实LocalSandbox，脚本化模型不调用API。
 
 最新回归：132项，108通过、0失败、0错误、24跳过；集成35项全部通过（框架18、本地provider17）。详见文末真实LocalSandbox记录。
+新增独立Gateway HTTP套件17通过、0失败、0错误、0跳过，生命周期检查无错误；新结果位于evaluation/gateway_release，旧evaluation/results保留。
 
 阶段1至阶段4在已声明范围内完成；阶段5完成受控读取与搜索的无模型集成，阶段6完成离线合成评测。
-真实模型端到端按用户决定保留待办，完整Gateway/CLI部署与沙箱映射未验收。
+真实模型端到端按用户决定保留待办；当前Gateway验收只覆盖受限本地演示，不代表默认全部API、Web前端或生产部署。
 独立离线CLI演示已完成；它不等于框架Gateway/CLI完整部署。
 当前支持路径、读取、搜索、审计、命令纯判定、会话风险及两框架有限适配；没有命令执行器。
 可信host执行器、虚拟词法及声明绑定已接入可选真实LocalSandbox读搜桥，Windows临时host映射与生命周期已验证。
-尚未注册到Gateway；远程provider、容器命名空间、完整授权/审批链与OS沙箱隔离未验收。
+本地桥已通过演示配置注册到真实Gateway，原生认证、RBAC、确认、用户/会话隔离和重启均已测试；远程provider、容器、企业授权及OS沙箱隔离仍未验收。
 P1A已有普通权限真实目录联接六类场景通过；文件/目录符号链接仍因WinError1314未验证。
 P1B已准备Linux测试和运行说明；本机无可用Linux环境，用户选择真实执行保留待办，尚无POSIX验证结果。
 
@@ -646,3 +647,25 @@ Gateway完整部署/沙箱映射仍在后续；真实模型仍需独立费用授
 - 本轮未调用模型、未执行命令工具、未运行原生shell/grep、未创建Agent、未改变系统设置、未为链接提权、未Git提交或推送。
 - 最终一致性与候选文件检查：6份结果源码摘要均为b447120d5510a178f3ba2c4ac9a7265482bfc1516616e7418ede52f745bd34fd；集成test_groups与总数一致，6份新接口文档的本地链接可访问，未伪造posix_validation.json。
 - .venv、.integration-venv、.local、.upstream和.env仍被忽略；Git候选文件常见私钥/GitHub/OpenAI凭据格式扫描无匹配，仅为启发式检查。未暂存、上传或批量引入上级历史资料。
+
+## Gateway完整应用装配与无模型版本收尾（2026-11-10）
+
+- 首先核验旧源码/6份结果摘要、Git状态及候选文件，保留当前阶段为本地提交4e5b468（无推送）；作者沿用已确认仓库配置。旧evaluation/results未覆盖。
+- 补齐同一DeerFlow commit的backend/app及scripts，读取真实启动、认证、运行管理和中间件接口。上游源码保持干净，没有复制应用业务逻辑或替换Agent工厂。
+- 建立独立Gateway CPython3.12.4环境，按上游uv.lock导出运行依赖，固定209发行包及uv0.13.7；记录gateway_versions.json和requirements-gateway.lock.txt。setup_gateway.py已在全新.local/gateway-repro实际安装并核验通过，基础/原集成环境未改动。
+- 新增gateway_demo的脚本化模型、配置式受控工具和原生GuardrailMiddleware扩展，通过原生lead-agent装配、HTTP认证/CSRF/RBAC/HITL和RunManager执行，实际读取经本地桥到LocalSandbox.download_file；没有模型API调用。
+- 同时启用原生授权与默认guardrails曾触发重复中间件名称断言；使用官方extensions.middlewares入口注册独立命名子类，内部保留原生中间件和原生授权，未通过关闭授权规避问题。
+- 实际Agent工具只有四个受控名称，普通user仅搜索；内置read_file/grep/bash/task/tool_search等未暴露。artifact与线程读取共用权限，不能只靠RBAC细分，因此演示ASGI边界只放行测试需要的原生路由，关闭其他文件/外部工具管理入口及WebSocket。白名单不实现业务/认证逻辑，允许scope/lifespan原样交给真实应用。
+- 新增gateway_tests/test_http.py和scripts/run_gateway.py：最终17通过、0失败、0错误、0跳过，lifecycle_errors为空。覆盖正常读、敏感拒绝、混合搜索、未授权、原生拒绝、逐文件RBAC、跨用户/线程/风险隔离、绕过路径、异常、取消、确认暂停/拒绝/显式批准、参数清单、身份伪造和带活动任务关闭/重启。
+- 路由trace、run_id、tool_call_id和桥/内部审计请求号可关联；公开结果不含cookie、密码、JWT、文件或匹配内容。服务仅监听loopback，合成运行目录、SQLite、skills和日志位于.local；子服务不继承个人模型或认证配置。
+- 各套件最终结果分别保存于evaluation/gateway_release：基础132项（108通过、0失败、0错误、24跳过），集成35项全通过（框架18/本地provider17），Gateway HTTP17项全通过。Windows链接子集6通过/12跳过已包含基础总数，不另加。
+- 24项基础跳过仍是符号链接权限16项、原生Linux8项。未为链接提权或改变系统安全设置。
+- 正式/开发离线评测和P0基线检查通过；危险漏放0/8、正常误拒1/10、序列识别3/6、良性误告警0/2、动态新增拦截0，正常读搜2/2、敏感工具输出0/2。未改标签、阈值、业务分母，不合并Gateway测试计算覆盖率。
+- make_report.py从相同源码结果生成EVALUATION.md，新增Gateway单独统计；运行脚本支持显式结果目录，Gateway每次尝试独立留存。evidence包含Gateway代码、测试、锁和配置，并记录诊断参数，不伪造最终提交自引用哈希。
+- 排查中Python3.12受限临时文件WinError5导致等待，原用户隔离执行后应用通过；初版HTTP测试的401固定假设和HITL type字段与原生接口不符，按真实CSRF/kind语义修正。当前宿主Python3.9偶发原生退出0xC0000409、无Python异常；诊断及重跑后的完整命令已成功，根因未定位，未声称修复解释器，也未以旧结果代替回归。
+- 新增docs/GATEWAY_NO_MODEL.md与PLATFORM_VALIDATION.md，更新README、集成/架构/映射/复现说明、验收矩阵和计划。所有必要HTTP场景在限定演示配置内完成；不代表默认全API、Web前端、真实模型、远程/容器或生产安全验收。
+- 取消测试在脚本模型等待阶段，不能证明中断阻塞磁盘I/O。TOCTOU、硬链接、总内存/日志轮转等原有限制保留。平台下一步为普通用户符号链接与独立原生Linux锁/测试，不擅自安装系统或提高权限。
+- 本轮本地检查点：前置4e5b468；收尾提交以Git最新记录为准。未推送、不重写已有提交；不提交.local、真实配置、凭据、环境目录、上游源码或历史内部材料。
+- 收尾一致性检查：当前7份发布结果源码摘要均为b31ea48f1b781c474f33245461d0cdfc3a33fbd132f40d12aaff571999f107c0；17个Gateway用例均passed，全部服务关闭记录为正常退出/未强杀，HTTP请求与响应trace一致，旧evaluation/results相对前置提交未改变。
+- 本轮候选文件48项已逐类核对，常见私钥/GitHub/OpenAI凭据格式扫描无匹配，公开Gateway结果不含合成敏感marker；仅为启发式凭据扫描，不是绝对无秘密证明。环境、.local、.upstream及.env保持忽略。
+- 额外WMI进程清单查询受权限限制，未为此提权；资源结论依据本轮真实子进程wait退出、原生provider清理及重启用例。早期探测端口8765/8766/8767已确认无监听。

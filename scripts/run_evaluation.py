@@ -153,13 +153,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--partition", choices=("development", "final"), default="final")
     parser.add_argument("--profile", choices=("base", "posix_base"), default="base")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "evaluation/results")
     args = parser.parse_args()
     environment = require(args.profile)
     result = run(args.partition)
     result["environment"] = environment
     result["command"] = command_line()
     prefix = "posix_" if args.profile == "posix_base" else ""
-    target = ROOT / ("evaluation/results/" + prefix + args.partition + ".json")
+    target = args.output_dir.resolve() / (prefix + args.partition + ".json")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("结果已生成:", target.relative_to(ROOT))

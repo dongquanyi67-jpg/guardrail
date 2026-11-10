@@ -2,7 +2,7 @@
 
 范围：固定DeerFlow commit `7bb92cea10bb45c63b97a2cb7ae9457a576dc75b` 的真实LocalSandbox/LocalSandboxProvider。
 已在Windows独立Python3.12.4环境、临时合成目录中测试；不是Gateway、远程容器或操作系统沙箱隔离验收。
-新模块没有自动注册到框架工具列表，也未改动既有工具构造器。
+既有框架工具构造器保持不变；独立 [Gateway演示配置](GATEWAY_NO_MODEL.md)已通过官方插件入口注册受控工具并复用本地桥。
 
 ## 实现
 
@@ -71,5 +71,5 @@ search_result = searcher.search("marker", context=trusted_context, current_mount
 
 LocalSandbox是host-backed实现，本桥不是OS权限隔离。文件真实路径检查与下载仍可能存在TOCTOU；
 挂载/实例快照复核只能检测部分变化，不提供原子租约或可中断超时。普通内容中的秘密、硬链接和日志轮转仍在已知限制内。
-没有测试真实Linux、远程provider、容器内路径、Gateway实际路由及完整授权/审批装配，也没有模型API调用。
+独立Gateway演示已验证实际路由、原生RBAC和HITL确认，详见GATEWAY_NO_MODEL.md；没有测试真实Linux、远程provider、容器内路径或生产默认API面，也没有模型API调用。
 远程provider不能通过伪装host复用此桥；其有界读与枚举接口须分别核验。

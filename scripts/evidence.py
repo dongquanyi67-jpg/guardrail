@@ -28,17 +28,22 @@ def command_line():
         except ValueError:
             return Path(path).name
     flags = ["-X", "utf8"] if sys.flags.utf8_mode else []
+    if sys._xoptions.get("faulthandler"):
+        flags += ["-X", "faulthandler"]
+    flags += ["-v"] * sys.flags.verbose
     return [relative(sys.executable)] + flags + [relative(sys.argv[0])] + sys.argv[1:]
 
 
 def snapshot():
     files = list(ROOT.glob("*.py"))
-    for directory in ("scripts", "integration"):
+    for directory in ("scripts", "integration", "gateway_demo", "gateway_tests"):
         files.extend((ROOT / directory).glob("*.py"))
     files.extend((ROOT / "scripts").glob("*.ps1"))
     files.extend(ROOT.glob("requirements-posix-*.lock.txt"))
     for name in ("framework_versions.json", "runtime_versions.json", "requirements-base.lock.txt",
-                 "requirements-integration.lock.txt", ".gitattributes", "evaluation/p0_findings.json"):
+                 "requirements-integration.lock.txt", "requirements-gateway.lock.txt", "gateway_versions.json",
+                 "examples/gateway.demo.json", "examples/gateway.extensions.json",
+                 ".gitattributes", "evaluation/p0_findings.json"):
         if (ROOT / name).exists():
             files.append(ROOT / name)
     hashes = {p.relative_to(ROOT).as_posix(): content_digest(p.read_bytes())

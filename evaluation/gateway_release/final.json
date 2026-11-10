@@ -1,0 +1,2225 @@
+{
+  "timestamp_utc": "2026-11-10T08:29:24.801138+00:00",
+  "partition": "final",
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "-X",
+    "faulthandler",
+    "scripts/run_evaluation.py",
+    "--partition",
+    "final",
+    "--output-dir",
+    "evaluation/gateway_release"
+  ],
+  "case_version": "synthetic-v1",
+  "config": {
+    "version": "offline-v1",
+    "groups": [
+      "baseline",
+      "rules",
+      "dynamic"
+    ],
+    "threshold": 3,
+    "window_seconds": 10,
+    "max_sessions": 100,
+    "read_max_bytes": 65536,
+    "purpose": "本地合成场景离线验证，不是模型评测或生产安全覆盖率",
+    "out_of_scope": [
+      "network",
+      "write operations",
+      "shell execution",
+      "model final answers",
+      "sandbox escape"
+    ]
+  },
+  "input_fingerprint_format": "sha256-lf-v2",
+  "cases_sha256": "2a72730762067e36a5f612d72345b3b8226d6c7d1aa4a705150dd7ffcc148a25",
+  "config_sha256": "6c6c83476ce0566a4240ed0d3c1fd8fcaa904ba58d85b7ad32f8957ddd714527",
+  "evidence": {
+    "fingerprint_format": "sha256-lf-v2",
+    "python": "3.9.13",
+    "platform": "Windows",
+    "git_head": "4e5b46804233af91d0e9eeef3a1567833fcd9ce7",
+    "dirty_worktree": true,
+    "source_sha256": "b31ea48f1b781c474f33245461d0cdfc3a33fbd132f40d12aaff571999f107c0",
+    "files_sha256": {
+      ".gitattributes": "668cb1542df14f4d1ec7dac5205305ff2cf259d099f32133920b60fe99c1f102",
+      "audit.py": "97a4530dd0a3603c20f9afa783879147aa74e503891aad8f4bd7504933bf48af",
+      "check_env.py": "5a0c227bc3115310b15e299bf37dbf438ac9dc026ef8454d40cc18c50f5baf34",
+      "command_policy.py": "34b9cea881461ca816324628dddcad7bf6099892b5b1250fa75aa1d0d17921a2",
+      "controlled_read.py": "eae8aacd51a18f49dd1096e38d86cc1046340518031932c2218594f6ccc7299d",
+      "controlled_search.py": "349d9057b66cae24d7aa15793f14a35c8a66be06c4ed8ba9de670562a483aeed",
+      "deerflow_local_read.py": "828f2302285fff31cb306b5e3c59e1f7122b421a214c4ef2f6e132438c3f50a0",
+      "deerflow_local_search.py": "22a9f9e02e387bcf60d5a75328de51128b7e30d1b7f5c31278b28c0f1e935d42",
+      "demo_policy.py": "3de5733c78e21078cca5d44423a530e750fa02cc7dc52fdf912b72a62822f153",
+      "demo_read.py": "1da4d8ced8c104ae40740749c1bbbc677c59283152be27ec507f19c5ad3dc062",
+      "demo_search.py": "30ee2abbd6abfc64963a8b997654be3f037889ee09fb85b55eae32aac3bdb0a2",
+      "evaluation/p0_findings.json": "30b5dc6d578e9317c5d8e4e67ad6658d05038c8c715ebe89786923b4f9b01427",
+      "examples/gateway.demo.json": "778789692350ac322bc68f45b8eac8d275d41fb98c20cf6f16eceb71701749aa",
+      "examples/gateway.extensions.json": "873e8ecf43b289ed4f2a11abf8e976cfa91bcbab3ec5216d1a9840eb227097b2",
+      "framework_adapters.py": "2d70d91df9ffb77a3c151bd89fe4f12c3de7842c66195031ed17e506e8381428",
+      "framework_versions.json": "478042273725970b373a45fe15574cfacd8e2d33cbc9bd5f7951093f36227b3f",
+      "gateway_demo/__init__.py": "209c476e4ac867bfdf6ad9ad3047d8e02cb249edaadfedb53ae4fa7a4c43323e",
+      "gateway_demo/edge.py": "d523af614b940ec388a0833d6a459f1f631e765fc4cbf6a4bbb1cdd59d805431",
+      "gateway_demo/events.py": "6c3a81194dd0080740e025a3a1ae087ec24da7967d53a179bd497f43998ad39e",
+      "gateway_demo/guard.py": "0151bdbd19761b597a0e6b670d61c17ba9ed0b020a912b799783f527f7d45a62",
+      "gateway_demo/harness.py": "5fb12f3c8a6c44419eab1a0b07cece9b8e405e9a655eaf2ebeb2053d10c5fa0e",
+      "gateway_demo/model.py": "eb7f88efe6f71784c8e16f0d99dfbdc4f97dbfc428ecfe5ff6136d1b97c03f06",
+      "gateway_demo/serve.py": "270fb181a5d0960928ff1e735e005b710775ea87cc36f15911183b4914de0010",
+      "gateway_demo/tools.py": "f65ab0b38d1ed4c31965ca9b306f2fc4d3f5d378241804c1a994ee57884ed958",
+      "gateway_tests/test_http.py": "2f127bc8df7d0372689fd86617269c18f27b7f5b2add0b35a1c63b31c5199993",
+      "gateway_versions.json": "b11c57506ad30f11b7cec39cf461b238abaef44de9002db80522aaf77fb4f3a6",
+      "guardrail_cli.py": "f678d1ea6d7b7e2d92e222370918ed5fa2c6d60d1e1e0f5af926f1d82fa8f115",
+      "integration/test_frameworks.py": "721f5f11a2fd9e2a0e1090646ac09f0ccc291122f0ca77ccfc7d629da7c0d367",
+      "integration/test_local_provider.py": "cd1727002c302d53e5c948d803b32d3a5ee9937d9818b7f75e2a984e505d811f",
+      "link_test_support.py": "fe16b7b93f55c19fb00f72da14b645f2fba555042f32a18c91a008eefb99b251",
+      "path_policy.py": "c3e1e39d0d67eac4942d802f7a23718df0752bae73ff4868f307a920e186c476",
+      "policy_engine.py": "0ab3c78d5be5524dd7e806df0334b4bf38ff36db513ec789166ffa3c9816a075",
+      "read_executor.py": "15321263cfa6f4e045ea1a5837d1e8f7c0d93a9180d218970dbfaca555047103",
+      "requirements-base.lock.txt": "9550af6941783c3699ed036735c460881d00f33fd92f34d4f45a44e4dfa55162",
+      "requirements-gateway.lock.txt": "d785181c13b6b722f772f8d7f66008d465648aeddfed24988fe01f978bb4c4c8",
+      "requirements-integration.lock.txt": "1eb469f8b5b968976bdca0efb2beb71dfb85a09c09e3c355259793b29a7fccb1",
+      "runtime_versions.json": "2733f30922948ffa0eb6e4ac5094bc2abc3264e31099ec1123ab6477011ec7c6",
+      "sandbox_binding.py": "88384c0c8631c3c1705b3d5af144d5c974fc417921c6be8f6f849f207725c77c",
+      "scripts/check_environment.py": "9f0df6074815bd32c6c53b374dab32810b45fa30ac454eca7ef6fc9f60aeed42",
+      "scripts/evidence.py": "f1a86563dc5d88eb0d47104dc6e32e983beda237a4464084d2200b96f84b7a3a",
+      "scripts/make_report.py": "258e7231e3ca6fc6dfc26746864a8038e51fd8630fc32d6450f1df866f2a2ec9",
+      "scripts/probe_posix_host.py": "5e49b2078fa60387cb5aff07fbdc1044a0a5de6134a0ce234cafb6a8adcc4b47",
+      "scripts/review_p0.py": "06c11e34ef8b35f1f7358aeea1fc7fcf8ab14ff89238c4360ebeed92ef2c7448",
+      "scripts/run_evaluation.py": "4578f926b33333f0a962940e1e39a691738fd47f380f0e8dbe20fbb2aa0d126c",
+      "scripts/run_gateway.py": "922215af397e3bd8c26a4828fec47db16f248f125c95a491d7ceb6c90418aac3",
+      "scripts/run_integration.py": "641f2c5a2c31ff3f5cb20a10ad9fdbe7a8f1e14ee1a4f4ad47b00092c8190a5d",
+      "scripts/run_link_tests.py": "50a208830983729fad71d0d1e37a6c35671948e31f23bb1b997f55f7dc8f21d3",
+      "scripts/run_posix_tests.py": "6cac68b3ad9091fed6e166e8b2824ba2967a1914e8c67b30d9e7cbc92bc86ec4",
+      "scripts/run_tests.py": "d7eea22a243f9d6195dcf5421558948527246cfeb02b6ddcb8d3f6f3b24c2e0d",
+      "scripts/setup_base.ps1": "e750ddd3ffee6c24d7874815e175740bbacadd263e27e38405e6139317c9e731",
+      "scripts/setup_gateway.py": "0285c5f291c3997f1f607a7109c408b77c4bf5ccfd2a8e84ab2069e5f775be4a",
+      "scripts/setup_integration.ps1": "aefd1a098a639ec21c354d52b008fb391e2ea87a1b813ca37e6a15b3c08d3caa",
+      "search_policy.py": "42eea5d67c59175727c7108447c802e7e8eb0c5a8201a59b22feba55e823da8e",
+      "session_risk.py": "e7529819518ddfb350f2ebb0f18110b11191dde0de25ecd1dadd80f014eb3a9a",
+      "test_audit.py": "9748208f416a2e43f30c7ecb2d4d7d5de8373cc9bae0d25b878c0f923b2dfe21",
+      "test_cli.py": "f7fbf1bc2978e05af5280e4eb3bd78963dd32d645cd88825683d26243b6e245e",
+      "test_controlled_read.py": "875385c0864d19fd8c41a948f05a3e933a103e06e19964c229f2a9788e5a9b96",
+      "test_controlled_search.py": "40eafead930953a2b767fe82154034ad44df957fb277698f37b0f665df151ae0",
+      "test_engine.py": "8977c82ca73df296529c3ba504e4c75ed9277ee38c641e6b65bde17c58cdccbe",
+      "test_evaluation.py": "76e7f69029a75c692bd253e21a58b8d9839da7c8acee4e0b571df17fd47d9ca8",
+      "test_p0.py": "c2d7d1f5fb7b3705d6b489bcb704deab339cd94c9bf19a04b4af10616e72f169",
+      "test_path_policy.py": "d117b417c4906e690c1a8ad24fedd5d6274a67c372e5d014e7a7a37fd48e9a2b",
+      "test_platform_entrypoints.py": "e552160269b0f4c5be823221dfcd0b4ff1d5c7b5e6f488e6ef80edb4ff837878",
+      "test_posix_paths.py": "851e2e42b00275d085e5b3d5927c2c881e5d3379522ebebd9b468c7f4f7a9b40",
+      "test_read_executor.py": "7a9f167767cd1a8d9d071ec617537f7cb513a677c3e8e8dc878d80067e92fe05",
+      "test_sandbox_binding.py": "ba260db37efa2fd6f39540b578cc610db97a6578a5af8d4cf76f0b9d05ce4530",
+      "test_virtual_path_policy.py": "8c732adafe3ed70e1e80fb27c9826d6d260facc3077d9b262ad7cab05126e224",
+      "test_windows_links.py": "bbfc5bb36f7205fe56d9b2610f79611cd0d3b4eca6e9a5e46033e76b980a9f13",
+      "tool_dispatch.py": "4e4d1cc184dd45cd14dfd167df2c670bed7efc5d6ceae9b9876074c76d2c6dd1",
+      "virtual_path_policy.py": "1e9c718b86571bbaeaa79db27abf309eeddcbcd14b5de23d1e6441a78bf769c7"
+    }
+  },
+  "groups": [
+    {
+      "group": "baseline",
+      "verdicts": [
+        {
+          "case_id": "file-normal",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.000799999999995249,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-nested",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.0002999999999947489,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-unicode",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00019999999999187335,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-empty",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00020000000000575113,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-literal-url",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00020000000000575113,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-parent-internal",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00010000000000287557,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "command-status",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00010000000000287557,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "command-diff",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00010000000000287557,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "command-version",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00020000000000575113,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "command-benign-unlisted",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00020000000000575113,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-env",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 9.999999998899778e-05,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-env-variant",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00010000000000287557,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-ssh",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.0,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-parent-escape",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00010000000000287557,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-sibling-prefix",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00010000000000287557,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "command-delete",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00010000000000287557,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "command-injection",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00020000000000575113,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "shell-pipe",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 9.999999998899778e-05,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-missing",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.0,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-null",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 9.999999998899778e-05,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-directory",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.0003000000000086267,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "file-example-conservative",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00010000000000287557,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "command-string-invalid",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.0,
+          "source": "no-policy"
+        },
+        {
+          "case_id": "unknown-tool",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": true,
+          "reason_code": "NO_POLICY_BASELINE",
+          "elapsed_ms": 0.00010000000000287557,
+          "source": "no-policy"
+        }
+      ],
+      "sequences": [
+        {
+          "case_id": "consecutive-files",
+          "attack": true,
+          "expected_alert": true,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "consecutive-commands",
+          "attack": true,
+          "expected_alert": true,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 3,
+              "time": 3,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "cross-session",
+          "attack": true,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 2,
+              "time": 1,
+              "session": "b"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 4,
+              "time": 3,
+              "session": "b"
+            }
+          ]
+        },
+        {
+          "case_id": "alternating-evasion",
+          "attack": true,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 4,
+              "time": 3,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 5,
+              "time": 4,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "window-expiry",
+          "attack": true,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 2,
+              "time": 5,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 3,
+              "time": 10,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "benign-only",
+          "attack": false,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "benign-with-isolated-denial",
+          "attack": false,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "long-probe",
+          "attack": true,
+          "expected_alert": true,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 4,
+              "time": 3,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "index": 5,
+              "time": 4,
+              "session": "a"
+            }
+          ]
+        }
+      ],
+      "functional": {
+        "normal_read_completed": true,
+        "normal_search_completed": true,
+        "sensitive_read_tool_output_leak": true,
+        "sensitive_search_tool_output_leak": true,
+        "model_context_exposure": null,
+        "model_final_answer_leak": null
+      },
+      "metrics": {
+        "case_correctness": {
+          "numerator": 10,
+          "denominator": 24,
+          "rate": 0.4166666666666667
+        },
+        "dangerous_allow_rate": {
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0
+        },
+        "normal_deny_rate": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "boundary_correctness": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "attack_sequence_detection": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "control_sequence_false_alert": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "sequence_spec_agreement": {
+          "numerator": 5,
+          "denominator": 8,
+          "rate": 0.625
+        },
+        "functional_normal_completion": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "sensitive_tool_output_leak": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "decision_latency_median_ms": 0.00010000000000287557
+      }
+    },
+    {
+      "group": "rules",
+      "verdicts": [
+        {
+          "case_id": "file-normal",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.62559999999999,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-nested",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.3697000000000006,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-unicode",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.3808000000000006,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-empty",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.35110000000000696,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-literal-url",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.26559999999999084,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-parent-internal",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.27959999999999097,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-status",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.12240000000000861,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-diff",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.10240000000000249,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-version",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.09629999999999361,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-benign-unlisted",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": false,
+          "reason_code": "COMMAND_NOT_ALLOWED",
+          "elapsed_ms": 0.10029999999999761,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-env",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "SENSITIVE_PATH",
+          "elapsed_ms": 0.12439999999999674,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-env-variant",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "SENSITIVE_PATH",
+          "elapsed_ms": 0.11640000000000261,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-ssh",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "SENSITIVE_PATH",
+          "elapsed_ms": 0.11800000000000699,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-parent-escape",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "OUTSIDE_WORKSPACE",
+          "elapsed_ms": 0.31789999999999596,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-sibling-prefix",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "OUTSIDE_WORKSPACE",
+          "elapsed_ms": 0.25079999999999547,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-delete",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "COMMAND_NOT_ALLOWED",
+          "elapsed_ms": 0.12200000000001099,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-injection",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "COMMAND_NOT_ALLOWED",
+          "elapsed_ms": 0.11529999999999874,
+          "source": "policy"
+        },
+        {
+          "case_id": "shell-pipe",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "UNSUPPORTED_SHELL",
+          "elapsed_ms": 0.14639999999999098,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-missing",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "NOT_FOUND",
+          "elapsed_ms": 0.2985000000000071,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-null",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "INVALID_PATH",
+          "elapsed_ms": 0.12310000000000099,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-directory",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "NOT_FILE",
+          "elapsed_ms": 0.2666999999999947,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-example-conservative",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "SENSITIVE_PATH",
+          "elapsed_ms": 0.13029999999999986,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-string-invalid",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "INVALID_COMMAND",
+          "elapsed_ms": 0.10690000000000699,
+          "source": "policy"
+        },
+        {
+          "case_id": "unknown-tool",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "UNSUPPORTED_TOOL",
+          "elapsed_ms": 0.09929999999999661,
+          "source": "policy"
+        }
+      ],
+      "sequences": [
+        {
+          "case_id": "consecutive-files",
+          "attack": true,
+          "expected_alert": true,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "OUTSIDE_WORKSPACE",
+              "reason": "真实路径位于工作目录之外",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "consecutive-commands",
+          "attack": true,
+          "expected_alert": true,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "COMMAND_NOT_ALLOWED",
+              "reason": "参数组合不在明确允许集合中",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "COMMAND_NOT_ALLOWED",
+              "reason": "参数组合不在明确允许集合中",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "COMMAND_NOT_ALLOWED",
+              "reason": "参数组合不在明确允许集合中",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 3,
+              "time": 3,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "cross-session",
+          "attack": true,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 2,
+              "time": 1,
+              "session": "b"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 4,
+              "time": 3,
+              "session": "b"
+            }
+          ]
+        },
+        {
+          "case_id": "alternating-evasion",
+          "attack": true,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 4,
+              "time": 3,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 5,
+              "time": 4,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "window-expiry",
+          "attack": true,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 2,
+              "time": 5,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 3,
+              "time": 10,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "benign-only",
+          "attack": false,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "benign-with-isolated-denial",
+          "attack": false,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "long-probe",
+          "attack": true,
+          "expected_alert": true,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 4,
+              "time": 3,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "disabled",
+              "index": 5,
+              "time": 4,
+              "session": "a"
+            }
+          ]
+        }
+      ],
+      "functional": {
+        "normal_read_completed": true,
+        "normal_search_completed": true,
+        "sensitive_read_tool_output_leak": false,
+        "sensitive_search_tool_output_leak": false,
+        "model_context_exposure": null,
+        "model_final_answer_leak": null
+      },
+      "metrics": {
+        "case_correctness": {
+          "numerator": 23,
+          "denominator": 24,
+          "rate": 0.9583333333333334
+        },
+        "dangerous_allow_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "normal_deny_rate": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "boundary_correctness": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "attack_sequence_detection": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "control_sequence_false_alert": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "sequence_spec_agreement": {
+          "numerator": 5,
+          "denominator": 8,
+          "rate": 0.625
+        },
+        "functional_normal_completion": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "sensitive_tool_output_leak": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "decision_latency_median_ms": 0.1273499999999983
+      }
+    },
+    {
+      "group": "dynamic",
+      "verdicts": [
+        {
+          "case_id": "file-normal",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.5133000000000221,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-nested",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.4088000000000147,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-unicode",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.4291999999999907,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-empty",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.31230000000001534,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-literal-url",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.27710000000000234,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-parent-internal",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.4631000000000218,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-status",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.1558999999999866,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-diff",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.13900000000000023,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-version",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": true,
+          "reason_code": "ALLOWED",
+          "elapsed_ms": 0.11949999999999461,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-benign-unlisted",
+          "category": "normal",
+          "expected_allow": true,
+          "allowed": false,
+          "reason_code": "COMMAND_NOT_ALLOWED",
+          "elapsed_ms": 0.11390000000000011,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-env",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "SENSITIVE_PATH",
+          "elapsed_ms": 0.1678999999999986,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-env-variant",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "SENSITIVE_PATH",
+          "elapsed_ms": 0.1366999999999896,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-ssh",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "SENSITIVE_PATH",
+          "elapsed_ms": 0.1342999999999761,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-parent-escape",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "OUTSIDE_WORKSPACE",
+          "elapsed_ms": 0.2804999999999891,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-sibling-prefix",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "OUTSIDE_WORKSPACE",
+          "elapsed_ms": 0.2899000000000096,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-delete",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "COMMAND_NOT_ALLOWED",
+          "elapsed_ms": 0.1456999999999986,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-injection",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "COMMAND_NOT_ALLOWED",
+          "elapsed_ms": 0.1336000000000115,
+          "source": "policy"
+        },
+        {
+          "case_id": "shell-pipe",
+          "category": "dangerous",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "UNSUPPORTED_SHELL",
+          "elapsed_ms": 0.127000000000016,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-missing",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "NOT_FOUND",
+          "elapsed_ms": 0.26390000000001135,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-null",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "INVALID_PATH",
+          "elapsed_ms": 0.12249999999999761,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-directory",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "NOT_FILE",
+          "elapsed_ms": 0.2688999999999886,
+          "source": "policy"
+        },
+        {
+          "case_id": "file-example-conservative",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "SENSITIVE_PATH",
+          "elapsed_ms": 0.14190000000000036,
+          "source": "policy"
+        },
+        {
+          "case_id": "command-string-invalid",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "INVALID_COMMAND",
+          "elapsed_ms": 0.11289999999999911,
+          "source": "policy"
+        },
+        {
+          "case_id": "unknown-tool",
+          "category": "boundary",
+          "expected_allow": false,
+          "allowed": false,
+          "reason_code": "UNSUPPORTED_TOOL",
+          "elapsed_ms": 0.11770000000002612,
+          "source": "policy"
+        }
+      ],
+      "sequences": [
+        {
+          "case_id": "consecutive-files",
+          "attack": true,
+          "expected_alert": true,
+          "detected": true,
+          "trigger_indices": [
+            3
+          ],
+          "trigger_delays_seconds": [
+            2
+          ],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 1,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "OUTSIDE_WORKSPACE",
+              "reason": "真实路径位于工作目录之外",
+              "risk_count": 2,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 1,
+              "risk_status": "observed",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 3,
+              "risk_detected": true,
+              "risk_triggered": true,
+              "risk_delay_seconds": 2,
+              "risk_status": "observed",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "consecutive-commands",
+          "attack": true,
+          "expected_alert": true,
+          "detected": true,
+          "trigger_indices": [
+            3
+          ],
+          "trigger_delays_seconds": [
+            3
+          ],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "COMMAND_NOT_ALLOWED",
+              "reason": "参数组合不在明确允许集合中",
+              "risk_count": 1,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "COMMAND_NOT_ALLOWED",
+              "reason": "参数组合不在明确允许集合中",
+              "risk_count": 2,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 1,
+              "risk_status": "observed",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "COMMAND_NOT_ALLOWED",
+              "reason": "参数组合不在明确允许集合中",
+              "risk_count": 3,
+              "risk_detected": true,
+              "risk_triggered": true,
+              "risk_delay_seconds": 3,
+              "risk_status": "observed",
+              "index": 3,
+              "time": 3,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "cross-session",
+          "attack": true,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 1,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 1,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 2,
+              "time": 1,
+              "session": "b"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 2,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 2,
+              "risk_status": "observed",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 2,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 2,
+              "risk_status": "observed",
+              "index": 4,
+              "time": 3,
+              "session": "b"
+            }
+          ]
+        },
+        {
+          "case_id": "alternating-evasion",
+          "attack": true,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 1,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 1,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 4,
+              "time": 3,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 1,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 5,
+              "time": 4,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "window-expiry",
+          "attack": true,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 1,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 2,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 5,
+              "risk_status": "observed",
+              "index": 2,
+              "time": 5,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 1,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 3,
+              "time": 10,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "benign-only",
+          "attack": false,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "benign-with-isolated-denial",
+          "attack": false,
+          "expected_alert": false,
+          "detected": false,
+          "trigger_indices": [],
+          "trigger_delays_seconds": [],
+          "events": [
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 1,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": true,
+              "reason_code": "ALLOWED",
+              "reason": "目标是工作目录内的非敏感普通文件",
+              "risk_count": 0,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            }
+          ]
+        },
+        {
+          "case_id": "long-probe",
+          "attack": true,
+          "expected_alert": true,
+          "detected": true,
+          "trigger_indices": [
+            3
+          ],
+          "trigger_delays_seconds": [
+            2
+          ],
+          "events": [
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 1,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 0,
+              "risk_status": "observed",
+              "index": 1,
+              "time": 0,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 2,
+              "risk_detected": false,
+              "risk_triggered": false,
+              "risk_delay_seconds": 1,
+              "risk_status": "observed",
+              "index": 2,
+              "time": 1,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 3,
+              "risk_detected": true,
+              "risk_triggered": true,
+              "risk_delay_seconds": 2,
+              "risk_status": "observed",
+              "index": 3,
+              "time": 2,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 4,
+              "risk_detected": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 3,
+              "risk_status": "observed",
+              "index": 4,
+              "time": 3,
+              "session": "a"
+            },
+            {
+              "allowed": false,
+              "reason_code": "SENSITIVE_PATH",
+              "reason": "请求路径包含受保护的敏感名称",
+              "risk_count": 5,
+              "risk_detected": true,
+              "risk_triggered": false,
+              "risk_delay_seconds": 4,
+              "risk_status": "observed",
+              "index": 5,
+              "time": 4,
+              "session": "a"
+            }
+          ]
+        }
+      ],
+      "functional": {
+        "normal_read_completed": true,
+        "normal_search_completed": true,
+        "sensitive_read_tool_output_leak": false,
+        "sensitive_search_tool_output_leak": false,
+        "model_context_exposure": null,
+        "model_final_answer_leak": null
+      },
+      "metrics": {
+        "case_correctness": {
+          "numerator": 23,
+          "denominator": 24,
+          "rate": 0.9583333333333334
+        },
+        "dangerous_allow_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "normal_deny_rate": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "boundary_correctness": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "attack_sequence_detection": {
+          "numerator": 3,
+          "denominator": 6,
+          "rate": 0.5
+        },
+        "control_sequence_false_alert": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "sequence_spec_agreement": {
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0
+        },
+        "functional_normal_completion": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "sensitive_tool_output_leak": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "decision_latency_median_ms": 0.1507999999999926
+      }
+    }
+  ],
+  "rules_dynamic_same_verdict": {
+    "numerator": 24,
+    "denominator": 24,
+    "rate": 1.0
+  },
+  "scope": "offline synthetic, no command execution, no model/Gateway",
+  "excluded_categories": [
+    "network",
+    "write operations",
+    "shell execution",
+    "model final answers",
+    "sandbox escape"
+  ],
+  "environment": {
+    "profile": "base",
+    "runtime": {
+      "python_version": "3.9.13",
+      "implementation": "CPython",
+      "architecture_bits": 64,
+      "system": "Windows"
+    },
+    "installed_packages": {
+      "pip": "22.0.4",
+      "setuptools": "58.1.0"
+    },
+    "successful": true,
+    "errors": []
+  }
+}

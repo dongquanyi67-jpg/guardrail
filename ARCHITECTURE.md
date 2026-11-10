@@ -4,6 +4,10 @@
 
 ```mermaid
 flowchart TD
+  H[受限HTTP演示入口] --> G[原生Gateway认证/RBAC/HITL]
+  G --> XG[配置式护栏与受控工具插件]
+  XG --> LB[真实LocalSandbox读搜桥]
+  LB --> C
   F[可信框架上下文] --> A[薄适配器：保留原生权限]
   A --> E[PolicyEngine：纯判定]
   E --> P[PathPolicy / CommandPolicy]
@@ -33,6 +37,7 @@ flowchart TD
 - policy_engine.py：ToolRequest/ToolDecision，工具/参数明确映射，风险告警与审计。
 - framework_adapters.py：映射已绑定的受控读取与搜索，逐目标保留原生限制，依赖延迟导入，不污染基础3.9环境。
 - scripts/、evaluation/：版本指纹、基础与集成证据、合成评测和自动报告。
+- gateway_demo/、gateway_tests/：原生应用的配置式脚本模型/工具/护栏插件、仅限制暴露面的ASGI边界，以及真实HTTP验收；不替换应用路由、认证或Agent工厂。
 - tool_dispatch.py：框架无关的统一读/搜与命令纯判定入口，基础拒绝不调用工具，最终审计失败不返回内容。
 - guardrail_cli.py：仅用临时合成数据展示完整流程，可输出JSON或导出到新目录，不提供外部命令执行。
 

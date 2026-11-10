@@ -65,7 +65,7 @@ def require(profile):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--profile", choices=("base", "integration", "posix_base"), required=True)
+    parser.add_argument("--profile", choices=("base", "integration", "posix_base", "gateway"), required=True)
     args = parser.parse_args()
     try:
         result = check(args.profile)

@@ -1,6 +1,7 @@
 """核验不可覆盖的修改前基线，并从前后真实结果生成P0复核。"""
 
 import hashlib
+import argparse
 import json
 from pathlib import Path
 
@@ -43,11 +44,14 @@ def compare(before, after):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--results-dir", type=Path, default=ROOT / "evaluation/results")
+    args = parser.parse_args()
     findings = json.loads((ROOT / "evaluation/p0_findings.json").read_text(encoding="utf-8"))
     archive = ROOT / findings["baseline"]
     verify_archive(archive)
     before = json.loads((archive / "evaluation/results/final.json").read_text(encoding="utf-8"))
-    after = json.loads((ROOT / "evaluation/results/final.json").read_text(encoding="utf-8"))
+    after = json.loads((args.results_dir / "final.json").read_text(encoding="utf-8"))
     for name in ("cases.json", "config.json"):
         if (ROOT / "evaluation" / name).read_bytes() != (archive / "evaluation" / name).read_bytes():
             raise ValueError("Cases/config were changed, cannot claim unchanged evaluation inputs")
@@ -64,7 +68,7 @@ def main():
     if {s["case_id"] for s in missed} != set(findings["missed_sequences"]):
         raise ValueError("Missed sequence set changed; review every new miss")
     result["missed_sequence_counts"] = {s["case_id"]: [e.get("risk_count") for e in s["events"]] for s in missed}
-    (ROOT / "evaluation/results/p0_review.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (args.results_dir / "p0_review.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("P0 baseline verified; labels unchanged; added sequence interceptions:",
           result["dynamic_additional_denied_sequence_events"])
 

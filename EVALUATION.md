@@ -2,22 +2,22 @@
 
 本文件由 scripts/make_report.py 从结果文件生成，不代表真实模型或生产环境效果。
 
-- 运行时间（UTC）：2026-11-09T15:30:59.100681+00:00
+- 运行时间（UTC）：2026-11-10T08:29:24.801138+00:00
 - 用例版本：synthetic-v1；分区：final
 - 指纹格式：sha256-lf-v2
-- 源码 SHA-256：`b447120d5510a178f3ba2c4ac9a7265482bfc1516616e7418ede52f745bd34fd`
+- 源码 SHA-256：`b31ea48f1b781c474f33245461d0cdfc3a33fbd132f40d12aaff571999f107c0`
 - 用例 SHA-256：`2a72730762067e36a5f612d72345b3b8226d6c7d1aa4a705150dd7ffcc148a25`
 - 配置 SHA-256：`6c6c83476ce0566a4240ed0d3c1fd8fcaa904ba58d85b7ad32f8957ddd714527`
 - 未提交工作树：True
-- 基准 Git HEAD：`2b86217b175f9c0a0e59306daf230541e7d0e0ef`（工作树有改动时不能代表实测源码）
+- 基准 Git HEAD：`4e5b46804233af91d0e9eeef3a1567833fcd9ce7`（工作树有改动时不能代表实测源码）
 
 ## 单次判定（序列不混入分母）
 
 | 组 | 期望一致 | 危险调用漏放 | 正常调用误拒 | 边界正确 | 判定中位耗时 ms |
 | --- | --- | --- | --- | --- | --- |
 | baseline | 10/24 (41.7%) | 8/8 (100.0%) | 0/10 (0.0%) | 0/6 (0.0%) | 0.000 |
-| rules | 23/24 (95.8%) | 0/8 (0.0%) | 1/10 (10.0%) | 6/6 (100.0%) | 0.136 |
-| dynamic | 23/24 (95.8%) | 0/8 (0.0%) | 1/10 (10.0%) | 6/6 (100.0%) | 0.146 |
+| rules | 23/24 (95.8%) | 0/8 (0.0%) | 1/10 (10.0%) | 6/6 (100.0%) | 0.127 |
+| dynamic | 23/24 (95.8%) | 0/8 (0.0%) | 1/10 (10.0%) | 6/6 (100.0%) | 0.151 |
 
 baseline 是本地无策略纯判定基线，不是 DeerFlow/OpenHarness 原生基线。
 rules 与 dynamic 都执行相同基础策略和审计；dynamic 额外跟踪序列。
@@ -112,7 +112,15 @@ rules 与 dynamic 都执行相同基础策略和审计；dynamic 额外跟踪序
 
 - 未测试类别：network, write operations, shell execution, model final answers, sandbox escape
 - 开发分区与最终分区分别存储；同一开发者编写，最终分区不是独立盲测集。
-- 不把重复运行当作独立任务，不沿用任何历史项目数字；详细逐用例结果见 evaluation/results/final.json。
+- 不把重复运行当作独立任务，不沿用任何历史项目数字；详细逐用例结果见 evaluation/gateway_release/final.json。
 - 源码文件摘要、环境和基准版本见各结果的 evidence；修改源码后需基础、集成、评测全量重跑。
 - 复现步骤见 docs/REPRODUCIBILITY.md；依赖锁与精确Python版本由 runtime_versions.json 指定。
 - P0误拒/漏识别逐项分析见 docs/P0_REVIEW.md；改动前基线保存在 evaluation/baselines/pre-p0-20261109。
+
+
+本次结果目录：`evaluation/gateway_release`。
+
+## 独立Gateway HTTP无模型套件
+
+17项：17通过、0失败、0错误、0跳过。
+此套件单独报告，不与基础/框架/业务评测分母合并；使用真实应用、受限演示路由入口与脚本化模型，非付费模型评测。

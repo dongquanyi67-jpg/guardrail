@@ -2,6 +2,7 @@
 
 from datetime import datetime, timezone
 import json
+import argparse
 from pathlib import Path
 import sys
 import unittest
@@ -14,6 +15,9 @@ from link_test_support import CAPABILITIES, is_elevated
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "evaluation/results")
+    args = parser.parse_args()
     environment = require("base")
     if is_elevated():
         raise SystemExit("必须以非管理员权限运行链接验证，不以提权补齐验证缺口")
@@ -27,7 +31,8 @@ def main():
                "skipped": [{"test": test.id(), "reason": reason} for test, reason in result.skipped],
                "capabilities": CAPABILITIES, "is_elevated": False, "successful": result.wasSuccessful(),
                "scope": "real temporary filesystem objects, no token privilege adjustment, no elevated retry"}
-    output = ROOT / "evaluation/results/windows_links.json"
+    output = args.output_dir / "windows_links.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0 if result.wasSuccessful() else 1
 

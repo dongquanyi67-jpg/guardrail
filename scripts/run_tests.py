@@ -16,6 +16,7 @@ from check_environment import require
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile", choices=("base", "posix_base"), default="base")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "evaluation/results")
     args = parser.parse_args()
     environment = require(args.profile)
     suite = unittest.defaultTestLoader.discover(str(ROOT), pattern="test_*.py")
@@ -28,7 +29,7 @@ def main():
                "skipped": [{"test": test.id(), "reason": reason} for test, reason in result.skipped],
                "successful": result.wasSuccessful(), "environment": environment, "evidence": snapshot()}
     name = "posix_unit_tests.json" if args.profile == "posix_base" else "unit_tests.json"
-    output = ROOT / "evaluation/results" / name
+    output = args.output_dir / name
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0 if result.wasSuccessful() else 1

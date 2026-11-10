@@ -1,5 +1,7 @@
 # 无模型费用的框架集成
 
+2026-11-10新增：已完成限定Windows演示配置的 [真实Gateway HTTP装配验证](GATEWAY_NO_MODEL.md)，17项独立HTTP测试通过；不是默认全API、Web前端或真实模型部署。
+
 资源与故障证据见 [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md)；
 Gateway命名空间、执行位置与后续验收见 [GATEWAY_MAPPING.md](GATEWAY_MAPPING.md)（尚未实现）。
 现有框架构造器继续使用默认本地实现；[有界读取接口](READ_EXECUTOR.md)尚未接入远程provider。
@@ -119,8 +121,8 @@ DeerFlow通过注入的ToolRuntime读取可信身份/会话信息，再用固定
 - 真实同步/异步DeerFlow搜索工具循环与OpenHarness搜索执行入口，正常结果保留，敏感及原生拒绝目标不读取。
 - 越界根目录、非法查询、多余参数和工具对象冒用拒绝；逐项确认和审计失败不泄漏匹配内容。
 
-没有启动 DeerFlow Gateway/前端，也没有用真实模型调用 OpenHarness CLI。
+已启动真实DeerFlow Gateway并通过受限演示入口进行HTTP验收；没有启动Web前端或用真实模型调用OpenHarness CLI。
 固定消息模型用于触发工具循环，不代表真实模型端到端成功或模型抗攻击能力。
-当前工作目录是临时本地目录；没有验证 DeerFlow /mnt 虚拟路径与实际沙箱映射。
+独立集成使用临时本地目录；Gateway套件另验证真实LocalSandbox的/mnt虚拟路径、用户/线程目录和本地provider映射，不代表远程容器路径。
 生产部署必须把执行入口置于原有沙箱/身份边界内；不能将此宿主读取示例注入框架来绕过沙箱。
-真正模型端到端及完整部署验证按用户决定保留待办。
+真实模型、远程/容器执行端和生产默认API面验证仍待办；当前可复现范围与命令见GATEWAY_NO_MODEL.md。

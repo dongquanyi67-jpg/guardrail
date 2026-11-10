@@ -1,0 +1,126 @@
+{
+  "models": [
+    {
+      "name": "offline-demo",
+      "model": "offline-demo",
+      "use": "gateway_demo.model:ScriptedModel",
+      "context_window": 32000
+    }
+  ],
+  "sandbox": {
+    "use": "deerflow.sandbox.local:LocalSandboxProvider",
+    "allow_host_bash": false
+  },
+  "tools": [
+    {
+      "name": "guardrail_read",
+      "group": "guardrail",
+      "use": "gateway_demo.tools:guardrail_read"
+    },
+    {
+      "name": "guardrail_search",
+      "group": "guardrail",
+      "use": "gateway_demo.tools:guardrail_search"
+    },
+    {
+      "name": "guardrail_confirm_read",
+      "group": "guardrail",
+      "use": "gateway_demo.tools:guardrail_confirm_read"
+    },
+    {
+      "name": "guardrail_native_denied_read",
+      "group": "guardrail",
+      "use": "gateway_demo.tools:guardrail_native_denied_read"
+    }
+  ],
+  "tool_groups": [
+    {
+      "name": "guardrail"
+    }
+  ],
+  "authorization": {
+    "enabled": true,
+    "fail_closed": true,
+    "provider": {
+      "use": "deerflow.authz.rbac:RbacAuthorizationProvider",
+      "config": {
+        "roles": {
+          "admin": {
+            "tools": {
+              "allow": [
+                "guardrail_read",
+                "guardrail_search",
+                "guardrail_confirm_read",
+                "guardrail_native_denied_read"
+              ]
+            },
+            "skills": {
+              "allow": []
+            },
+            "routes": {
+              "allow": [
+                "threads:read",
+                "threads:write",
+                "threads:delete",
+                "runs:create",
+                "runs:read",
+                "runs:cancel"
+              ]
+            }
+          },
+          "user": {
+            "tools": {
+              "allow": [
+                "guardrail_search"
+              ]
+            },
+            "skills": {
+              "allow": []
+            },
+            "routes": {
+              "allow": [
+                "threads:read",
+                "threads:write",
+                "threads:delete",
+                "runs:create",
+                "runs:read",
+                "runs:cancel"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "guardrails": {
+    "enabled": false
+  },
+  "hitl_approval": {
+    "enabled": true,
+    "tools": [
+      "guardrail_confirm_read"
+    ],
+    "non_interactive": "deny"
+  },
+  "memory": {
+    "enabled": false,
+    "manager_class": "noop"
+  },
+  "database": {
+    "backend": "sqlite",
+    "sqlite_dir": "$GATEWAY_DEMO_DATABASE"
+  },
+  "run_events": {
+    "backend": "db"
+  },
+  "skills": {
+    "path": "$GATEWAY_DEMO_SKILLS"
+  },
+  "scheduler": {
+    "enabled": false
+  },
+  "skill_evolution": {
+    "enabled": false
+  },
+  "log_level": "WARNING"
+}

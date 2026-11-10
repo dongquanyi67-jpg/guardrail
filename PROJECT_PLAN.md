@@ -233,3 +233,12 @@ Gateway契约尚未编码或部署，不计入集成成功。下一小阶段补�
 新增17项真实本地provider集成与1项基础执行器异常测试。基础108通过、24跳过，集成35通过（框架18+provider17），零失败；业务评测指标不变。
 已更新运行说明、验收矩阵和分组报告，未新增依赖或改变Python环境锁；策略版本guardrail-local-provider-v6。
 下一阶段：在选定完整应用环境中注册桥与原生authorization/审批链，验证Gateway真实路由。原生Linux、远程provider与容器隔离仍单独待办；不擅自安装系统或调用付费模型。
+
+### Gateway无模型可复现版本（2026-11-10）
+
+已完成：固定上游真实应用启动、HTTP认证/RBAC/HITL/运行管理、配置式护栏与受控工具、本地桥和真实LocalSandbox装配。
+演示通过只做路由白名单的ASGI边界关闭原生文件API等未覆盖入口；没有替代业务路由或Agent工厂。
+独立Gateway锁与全新环境安装验证完成，17项真实HTTP测试全部通过；基础108通过/24跳过，框架与本地provider35通过，各套件不合并计算覆盖率。
+新结果保存在evaluation/gateway_release，旧evaluation/results及4e5b468前置检查点保留；报告绑定源码与配置摘要。
+当前核心阶段可作为Windows无模型演示版本收尾。后续按docs/PLATFORM_VALIDATION.md推进普通用户符号链接权限缺口与原生Linux，不擅自改系统设置。
+真实模型、远程provider、容器、Web前端、默认全部API面及生产安全验收仍非本轮范围。

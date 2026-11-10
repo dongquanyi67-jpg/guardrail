@@ -2,6 +2,8 @@
 
 核验日期：2026-11-09。以下为当前 Windows 源码与测试证据，不代表生产覆盖率。
 最近一次完整运行：基础132项（108通过、0失败、24跳过）；集成35项全部通过，其中框架18项、本地provider17项。
+2026-11-10新增独立Gateway HTTP套件17项全部通过，0失败/错误/跳过，不与上述套件合并计算覆盖率。
+当前结果位于evaluation/gateway_release；旧evaluation/results为4e5b468检查点证据，不与新源码混用。
 已补齐输出字节与多字节查询边界并完整回归；逐项以 [unit_tests.json](../evaluation/results/unit_tests.json)
 和 [integration.json](../evaluation/results/integration.json) 为准。子集不可再累加到总数。
 
@@ -40,7 +42,7 @@
 ## 必须保留的验证缺口
 
 虚拟POSIX词法判定的7项专项测试通过，见 [VIRTUAL_PATH_POLICY.md](VIRTUAL_PATH_POLICY.md)。
-该模块尚未接入执行链，不作为真实Linux、映射或沙箱验证，也不扩大已有业务评测分母。
+该词法模块现由本地桥和Gateway演示复用，但纯词法测试不作为真实Linux或OS沙箱验证，也不扩大业务评测分母。
 上下文与挂载版本声明绑定另有8项合成契约测试通过，见 [SANDBOX_BINDING.md](SANDBOX_BINDING.md)；
 不等于已验证真实跨用户隔离、认证或挂载版本同步。
 上述契约现已被 [真实LocalSandbox读搜桥](LOCAL_PROVIDER.md)复用；其17项集成验证包括真实host挂载、有界下载和缓存生命周期。
@@ -51,7 +53,7 @@
 - 没有可中断超时、总进程内存限制、审计日志轮转/容量预算、硬链接隔离或TOCTOU防护。
 - `max_files * (max_bytes + 1)`只是单次搜索请求读取字节数的保守量级上界，不是内存上界，也不限制阻塞时间。
 - 正常误拒1/10与序列漏识别3/6仍保留，参见 [P0_REVIEW.md](P0_REVIEW.md)。告警不算新增拦截。
-- Gateway、远程沙箱命名空间与容器执行端尚未验收；Windows真实host-backed LocalSandbox范围见LOCAL_PROVIDER.md，后续见 [GATEWAY_MAPPING.md](GATEWAY_MAPPING.md)。
+- 限定Windows本地Gateway装配已验证，见 [GATEWAY_NO_MODEL.md](GATEWAY_NO_MODEL.md)；远程沙箱、容器、默认全部API与生产环境仍未验收。
 
 ## 运行与下一步
 

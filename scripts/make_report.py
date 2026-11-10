@@ -1,6 +1,7 @@
 """仅从机器可读结果生成评测报告；不写入预设成绩。"""
 
 import json
+import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,9 +15,13 @@ def ratio(value):
 
 
 def main():
-    result = json.loads((ROOT / "evaluation/results/final.json").read_text(encoding="utf-8"))
-    unit = json.loads((ROOT / "evaluation/results/unit_tests.json").read_text(encoding="utf-8"))
-    integration = json.loads((ROOT / "evaluation/results/integration.json").read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--results-dir", type=Path, default=ROOT / "evaluation/results")
+    parser.add_argument("--output", type=Path, default=ROOT / "EVALUATION.md")
+    args = parser.parse_args()
+    result = json.loads((args.results_dir / "final.json").read_text(encoding="utf-8"))
+    unit = json.loads((args.results_dir / "unit_tests.json").read_text(encoding="utf-8"))
+    integration = json.loads((args.results_dir / "integration.json").read_text(encoding="utf-8"))
     if unit["evidence"]["source_sha256"] != result["evidence"]["source_sha256"]:
         raise SystemExit("基础测试和评测源码摘要不一致，需要完整回归")
     if integration["evidence"]["source_sha256"] != result["evidence"]["source_sha256"]:
@@ -32,7 +37,7 @@ def main():
     for key in ("tests_run", "passed", "failures", "errors", "skipped"):
         if sum(group[key] for group in integration.get("test_groups", {}).values()) != integration[key]:
             raise SystemExit("集成测试分组与总数不一致，需要重跑集成")
-    links = json.loads((ROOT / "evaluation/results/windows_links.json").read_text(encoding="utf-8"))
+    links = json.loads((args.results_dir / "windows_links.json").read_text(encoding="utf-8"))
     if links["evidence"]["source_sha256"] != result["evidence"]["source_sha256"] or not links["successful"]:
         raise SystemExit("真实Windows链接验证缺失、失败或源码不一致，需要重跑")
     lines = ["# 离线合成评测报告", "", "本文件由 scripts/make_report.py 从结果文件生成，不代表真实模型或生产环境效果。", "",
@@ -102,12 +107,21 @@ def main():
     lines += ["", "## 范围与复现", "",
               "- 未测试类别：" + ", ".join(result["excluded_categories"]),
               "- 开发分区与最终分区分别存储；同一开发者编写，最终分区不是独立盲测集。",
-              "- 不把重复运行当作独立任务，不沿用任何历史项目数字；详细逐用例结果见 evaluation/results/final.json。",
+              "- 不把重复运行当作独立任务，不沿用任何历史项目数字；详细逐用例结果见 " + args.results_dir.resolve().relative_to(ROOT).as_posix() + "/final.json。",
               "- 源码文件摘要、环境和基准版本见各结果的 evidence；修改源码后需基础、集成、评测全量重跑。",
               "- 复现步骤见 docs/REPRODUCIBILITY.md；依赖锁与精确Python版本由 runtime_versions.json 指定。",
               "- P0误拒/漏识别逐项分析见 docs/P0_REVIEW.md；改动前基线保存在 evaluation/baselines/pre-p0-20261109。", ""]
-    (ROOT / "EVALUATION.md").write_text("\n".join(lines), encoding="utf-8")
-    print("已生成 EVALUATION.md")
+    lines += ["", "本次结果目录：`" + args.results_dir.resolve().relative_to(ROOT).as_posix() + "`。"]
+    gateway_file = args.results_dir / "gateway.json"
+    if gateway_file.exists():
+        gateway = json.loads(gateway_file.read_text(encoding="utf-8"))
+        if gateway["evidence"]["source_sha256"] != result["evidence"]["source_sha256"] or not gateway["successful"]:
+            raise SystemExit("Gateway结果失败或源码摘要不一致，需要重跑")
+        lines += ["", "## 独立Gateway HTTP无模型套件", "",
+                  "{}项：{}通过、{}失败、{}错误、{}跳过。".format(gateway["tests_run"], gateway["passed"], gateway["failures"], gateway["errors"], gateway["skipped"]),
+                  "此套件单独报告，不与基础/框架/业务评测分母合并；使用真实应用、受限演示路由入口与脚本化模型，非付费模型评测。"]
+    args.output.write_text("\n".join(lines), encoding="utf-8")
+    print("已生成", args.output)
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
-# Gateway路径映射接入方案（尚未实现）
+# Gateway路径映射方案与验证范围
 
 2026-11-09核对本地固定源码：DeerFlow commit `7bb92cea10bb45c63b97a2cb7ae9457a576dc75b`。
-本文件是设计与验收条件，不是部署报告；没有启动Gateway、容器或调用真实模型。
+本文件保留路径映射设计。2026-11-10已完成 [限定本地Gateway HTTP装配](GATEWAY_NO_MODEL.md)；仍未运行容器或真实模型。
 本地有界执行器契约已实现，见 [READ_EXECUTOR.md](READ_EXECUTOR.md)。
 虚拟词法和声明绑定现已接入可选 [真实LocalSandbox读搜桥](LOCAL_PROVIDER.md)，在Windows上验证真实host挂载解析与有界下载。
-该桥未注册到Gateway工具/授权链；远程映射、容器与Gateway验收仍未完成。
+该桥已由Gateway演示插件注册到真实工具/授权链；远程映射、容器与生产默认API面仍未验收。
 
 ## 已确认的边界
 
@@ -33,7 +33,10 @@ LocalSandbox已实测在读取端执行预算；其原生glob/grep结果上限�
 
 不新增通用前缀转换函数，不宣称字符串校验能够消除TOCTOU。
 
-## 无模型费用的验收矩阵（全部待执行）
+## 原设计验收矩阵与后续边界
+
+正常读搜、敏感拒绝、跨用户/线程、原生拒绝/确认和重启已对应实际HTTP测试，见GATEWAY_NO_MODEL.md。
+下表为原设计目标，不代表每种链接别名、热更新映射或provider故障均已在Gateway HTTP层逐项验收；这些边界仍应单独测试。
 
 | 场景 | 预期 | 必须保存的证据 |
 | --- | --- | --- |

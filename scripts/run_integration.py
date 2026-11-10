@@ -1,6 +1,7 @@
 """固定源码版本后运行独立集成测试，不将缺失依赖当作跳过。"""
 
 import json
+import argparse
 from datetime import datetime, timezone
 import os
 from pathlib import Path
@@ -15,6 +16,9 @@ from check_environment import require
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "evaluation/results")
+    args = parser.parse_args()
     environment = require("integration")
     if sys.version_info < (3, 12):
         raise SystemExit("集成测试需要独立 Python 3.12；基础 .venv 保持3.9")
@@ -41,7 +45,7 @@ def main():
                 yield item.id()
     ids = list(test_ids(suite))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    output = ROOT / "evaluation/results/integration.json"
+    output = args.output_dir / "integration.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     problems = {test.id() for test, _ in result.failures + result.errors}
     payload = {"timestamp_utc": datetime.now(timezone.utc).isoformat(), "evidence": snapshot(),

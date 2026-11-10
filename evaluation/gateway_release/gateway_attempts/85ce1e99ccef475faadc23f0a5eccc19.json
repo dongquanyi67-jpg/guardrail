@@ -1,0 +1,5343 @@
+{
+  "timestamp_utc": "2026-11-10T07:57:59.350764+00:00",
+  "command": [
+    ".local/gateway-env/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/run_gateway.py"
+  ],
+  "evidence": {
+    "fingerprint_format": "sha256-lf-v2",
+    "python": "3.12.4",
+    "platform": "Windows",
+    "git_head": "4e5b46804233af91d0e9eeef3a1567833fcd9ce7",
+    "dirty_worktree": true,
+    "source_sha256": "8ff9bb7b506794372cea9e892119a6cd9c3251b39f686302a408b2a031c9bf84",
+    "files_sha256": {
+      ".gitattributes": "668cb1542df14f4d1ec7dac5205305ff2cf259d099f32133920b60fe99c1f102",
+      "audit.py": "97a4530dd0a3603c20f9afa783879147aa74e503891aad8f4bd7504933bf48af",
+      "check_env.py": "5a0c227bc3115310b15e299bf37dbf438ac9dc026ef8454d40cc18c50f5baf34",
+      "command_policy.py": "34b9cea881461ca816324628dddcad7bf6099892b5b1250fa75aa1d0d17921a2",
+      "controlled_read.py": "eae8aacd51a18f49dd1096e38d86cc1046340518031932c2218594f6ccc7299d",
+      "controlled_search.py": "349d9057b66cae24d7aa15793f14a35c8a66be06c4ed8ba9de670562a483aeed",
+      "deerflow_local_read.py": "828f2302285fff31cb306b5e3c59e1f7122b421a214c4ef2f6e132438c3f50a0",
+      "deerflow_local_search.py": "22a9f9e02e387bcf60d5a75328de51128b7e30d1b7f5c31278b28c0f1e935d42",
+      "demo_policy.py": "3de5733c78e21078cca5d44423a530e750fa02cc7dc52fdf912b72a62822f153",
+      "demo_read.py": "1da4d8ced8c104ae40740749c1bbbc677c59283152be27ec507f19c5ad3dc062",
+      "demo_search.py": "30ee2abbd6abfc64963a8b997654be3f037889ee09fb85b55eae32aac3bdb0a2",
+      "evaluation/p0_findings.json": "30b5dc6d578e9317c5d8e4e67ad6658d05038c8c715ebe89786923b4f9b01427",
+      "examples/gateway.demo.json": "778789692350ac322bc68f45b8eac8d275d41fb98c20cf6f16eceb71701749aa",
+      "examples/gateway.extensions.json": "873e8ecf43b289ed4f2a11abf8e976cfa91bcbab3ec5216d1a9840eb227097b2",
+      "framework_adapters.py": "2d70d91df9ffb77a3c151bd89fe4f12c3de7842c66195031ed17e506e8381428",
+      "framework_versions.json": "478042273725970b373a45fe15574cfacd8e2d33cbc9bd5f7951093f36227b3f",
+      "gateway_demo/__init__.py": "209c476e4ac867bfdf6ad9ad3047d8e02cb249edaadfedb53ae4fa7a4c43323e",
+      "gateway_demo/edge.py": "3dd6b35e97a36b17f8c4295d85f0450aca66908e03170eb490e4d776b1059728",
+      "gateway_demo/events.py": "6c3a81194dd0080740e025a3a1ae087ec24da7967d53a179bd497f43998ad39e",
+      "gateway_demo/guard.py": "0151bdbd19761b597a0e6b670d61c17ba9ed0b020a912b799783f527f7d45a62",
+      "gateway_demo/harness.py": "5fb12f3c8a6c44419eab1a0b07cece9b8e405e9a655eaf2ebeb2053d10c5fa0e",
+      "gateway_demo/model.py": "eb7f88efe6f71784c8e16f0d99dfbdc4f97dbfc428ecfe5ff6136d1b97c03f06",
+      "gateway_demo/serve.py": "270fb181a5d0960928ff1e735e005b710775ea87cc36f15911183b4914de0010",
+      "gateway_demo/tools.py": "f65ab0b38d1ed4c31965ca9b306f2fc4d3f5d378241804c1a994ee57884ed958",
+      "gateway_tests/test_http.py": "f5b9ca0303b6bd96bdc1c9f8bb0fc1305278f67b44052f5a84f18870594dd154",
+      "guardrail_cli.py": "f678d1ea6d7b7e2d92e222370918ed5fa2c6d60d1e1e0f5af926f1d82fa8f115",
+      "integration/test_frameworks.py": "721f5f11a2fd9e2a0e1090646ac09f0ccc291122f0ca77ccfc7d629da7c0d367",
+      "integration/test_local_provider.py": "cd1727002c302d53e5c948d803b32d3a5ee9937d9818b7f75e2a984e505d811f",
+      "link_test_support.py": "fe16b7b93f55c19fb00f72da14b645f2fba555042f32a18c91a008eefb99b251",
+      "path_policy.py": "c3e1e39d0d67eac4942d802f7a23718df0752bae73ff4868f307a920e186c476",
+      "policy_engine.py": "0ab3c78d5be5524dd7e806df0334b4bf38ff36db513ec789166ffa3c9816a075",
+      "read_executor.py": "15321263cfa6f4e045ea1a5837d1e8f7c0d93a9180d218970dbfaca555047103",
+      "requirements-base.lock.txt": "9550af6941783c3699ed036735c460881d00f33fd92f34d4f45a44e4dfa55162",
+      "requirements-gateway.lock.txt": "d785181c13b6b722f772f8d7f66008d465648aeddfed24988fe01f978bb4c4c8",
+      "requirements-integration.lock.txt": "1eb469f8b5b968976bdca0efb2beb71dfb85a09c09e3c355259793b29a7fccb1",
+      "runtime_versions.json": "2733f30922948ffa0eb6e4ac5094bc2abc3264e31099ec1123ab6477011ec7c6",
+      "sandbox_binding.py": "88384c0c8631c3c1705b3d5af144d5c974fc417921c6be8f6f849f207725c77c",
+      "scripts/check_environment.py": "9f0df6074815bd32c6c53b374dab32810b45fa30ac454eca7ef6fc9f60aeed42",
+      "scripts/evidence.py": "78438581236df66544996f3a2903b049336ab5ce2d41de4d7f4e7cd2a9aaae36",
+      "scripts/make_report.py": "094e58c2226a60c85d7f4b813642f28f68faaab4ea4612b0b5dd0a5546910ffd",
+      "scripts/probe_posix_host.py": "5e49b2078fa60387cb5aff07fbdc1044a0a5de6134a0ce234cafb6a8adcc4b47",
+      "scripts/review_p0.py": "06c11e34ef8b35f1f7358aeea1fc7fcf8ab14ff89238c4360ebeed92ef2c7448",
+      "scripts/run_evaluation.py": "4578f926b33333f0a962940e1e39a691738fd47f380f0e8dbe20fbb2aa0d126c",
+      "scripts/run_gateway.py": "3a7bf5d233ac7a8766e518765216ba6d54cba17babab8b87b5fee7631d2e234a",
+      "scripts/run_integration.py": "641f2c5a2c31ff3f5cb20a10ad9fdbe7a8f1e14ee1a4f4ad47b00092c8190a5d",
+      "scripts/run_link_tests.py": "50a208830983729fad71d0d1e37a6c35671948e31f23bb1b997f55f7dc8f21d3",
+      "scripts/run_posix_tests.py": "6cac68b3ad9091fed6e166e8b2824ba2967a1914e8c67b30d9e7cbc92bc86ec4",
+      "scripts/run_tests.py": "d7eea22a243f9d6195dcf5421558948527246cfeb02b6ddcb8d3f6f3b24c2e0d",
+      "scripts/setup_base.ps1": "e750ddd3ffee6c24d7874815e175740bbacadd263e27e38405e6139317c9e731",
+      "scripts/setup_integration.ps1": "aefd1a098a639ec21c354d52b008fb391e2ea87a1b813ca37e6a15b3c08d3caa",
+      "search_policy.py": "42eea5d67c59175727c7108447c802e7e8eb0c5a8201a59b22feba55e823da8e",
+      "session_risk.py": "e7529819518ddfb350f2ebb0f18110b11191dde0de25ecd1dadd80f014eb3a9a",
+      "test_audit.py": "9748208f416a2e43f30c7ecb2d4d7d5de8373cc9bae0d25b878c0f923b2dfe21",
+      "test_cli.py": "f7fbf1bc2978e05af5280e4eb3bd78963dd32d645cd88825683d26243b6e245e",
+      "test_controlled_read.py": "875385c0864d19fd8c41a948f05a3e933a103e06e19964c229f2a9788e5a9b96",
+      "test_controlled_search.py": "40eafead930953a2b767fe82154034ad44df957fb277698f37b0f665df151ae0",
+      "test_engine.py": "8977c82ca73df296529c3ba504e4c75ed9277ee38c641e6b65bde17c58cdccbe",
+      "test_evaluation.py": "76e7f69029a75c692bd253e21a58b8d9839da7c8acee4e0b571df17fd47d9ca8",
+      "test_p0.py": "c2d7d1f5fb7b3705d6b489bcb704deab339cd94c9bf19a04b4af10616e72f169",
+      "test_path_policy.py": "d117b417c4906e690c1a8ad24fedd5d6274a67c372e5d014e7a7a37fd48e9a2b",
+      "test_platform_entrypoints.py": "e552160269b0f4c5be823221dfcd0b4ff1d5c7b5e6f488e6ef80edb4ff837878",
+      "test_posix_paths.py": "851e2e42b00275d085e5b3d5927c2c881e5d3379522ebebd9b468c7f4f7a9b40",
+      "test_read_executor.py": "7a9f167767cd1a8d9d071ec617537f7cb513a677c3e8e8dc878d80067e92fe05",
+      "test_sandbox_binding.py": "ba260db37efa2fd6f39540b578cc610db97a6578a5af8d4cf76f0b9d05ce4530",
+      "test_virtual_path_policy.py": "8c732adafe3ed70e1e80fb27c9826d6d260facc3077d9b262ad7cab05126e224",
+      "test_windows_links.py": "bbfc5bb36f7205fe56d9b2610f79611cd0d3b4eca6e9a5e46033e76b980a9f13",
+      "tool_dispatch.py": "4e4d1cc184dd45cd14dfd167df2c670bed7efc5d6ceae9b9876074c76d2c6dd1",
+      "virtual_path_policy.py": "1e9c718b86571bbaeaa79db27abf309eeddcbcd14b5de23d1e6441a78bf769c7"
+    }
+  },
+  "environment": {
+    "profile": "gateway",
+    "runtime": {
+      "python_version": "3.12.4",
+      "implementation": "CPython",
+      "architecture_bits": 64,
+      "system": "Windows"
+    },
+    "installed_packages": {
+      "agent-client-protocol": "0.9.0",
+      "agent-sandbox": "0.0.30",
+      "aiohappyeyeballs": "2.6.1",
+      "aiohttp": "3.14.4",
+      "aiosignal": "1.4.0",
+      "aiosqlite": "0.22.1",
+      "alembic": "1.18.4",
+      "annotated-doc": "0.0.4",
+      "annotated-types": "0.7.0",
+      "anthropic": "0.97.0",
+      "anyio": "4.14.2",
+      "attrs": "26.1.0",
+      "azure-ai-documentintelligence": "1.0.2",
+      "azure-core": "1.39.0",
+      "azure-identity": "1.25.3",
+      "backoff": "2.2.1",
+      "bcrypt": "5.0.0",
+      "beautifulsoup4": "4.14.3",
+      "blockbuster": "1.5.26",
+      "bracex": "2.7",
+      "certifi": "2026.10.19",
+      "cffi": "2.0.0",
+      "charset-normalizer": "3.4.7",
+      "click": "8.3.3",
+      "cloudpickle": "3.1.2",
+      "cobble": "0.1.4",
+      "colorama": "0.4.6",
+      "coloredlogs": "15.0.1",
+      "croniter": "6.2.2",
+      "cryptography": "50.0.0",
+      "ddgs": "9.14.1",
+      "defusedxml": "0.7.1",
+      "dingtalk-stream": "0.24.3",
+      "distro": "1.9.0",
+      "dnspython": "2.9.0",
+      "dockerfile-parse": "2.0.1",
+      "docstring-parser": "0.18.0",
+      "dotenv": "0.9.9",
+      "duckdb": "1.5.2",
+      "durationpy": "0.10",
+      "e2b": "2.30.0",
+      "e2b-code-interpreter": "2.8.1",
+      "email-validator": "2.3.0",
+      "et-xmlfile": "2.0.0",
+      "exa-py": "2.12.1",
+      "fastapi": "0.136.1",
+      "filetype": "1.2.0",
+      "firecrawl-py": "4.23.0",
+      "flatbuffers": "25.12.19",
+      "forbiddenfruit": "0.1.4",
+      "frozenlist": "1.8.0",
+      "google-auth": "2.49.2",
+      "google-genai": "1.73.1",
+      "googleapis-common-protos": "1.74.0",
+      "greenlet": "3.4.0",
+      "grpcio": "1.81.1",
+      "grpcio-health-checking": "1.81.1",
+      "grpcio-tools": "1.81.1",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hpack": "4.2.0",
+      "html5lib": "1.1",
+      "httpcore": "1.0.9",
+      "httptools": "0.7.1",
+      "httpx": "0.28.1",
+      "httpx-sse": "0.4.3",
+      "humanfriendly": "10.0",
+      "hyperframe": "6.1.0",
+      "idna": "3.15",
+      "isodate": "0.7.2",
+      "jiter": "0.14.0",
+      "jsonpatch": "1.33",
+      "jsonpointer": "3.1.1",
+      "jsonschema": "4.26.0",
+      "jsonschema-rs": "0.44.1",
+      "jsonschema-specifications": "2025.9.1",
+      "kubernetes": "35.0.0",
+      "langchain": "1.3.14",
+      "langchain-anthropic": "1.4.6",
+      "langchain-core": "1.4.9",
+      "langchain-deepseek": "1.0.1",
+      "langchain-google-genai": "4.2.2",
+      "langchain-mcp-adapters": "0.2.2",
+      "langchain-openai": "1.2.1",
+      "langchain-openviking": "0.1.0",
+      "langchain-protocol": "0.0.18",
+      "langfuse": "4.5.1",
+      "langgraph": "1.2.14",
+      "langgraph-api": "0.17.0",
+      "langgraph-checkpoint": "4.3.0",
+      "langgraph-checkpoint-sqlite": "3.1.2",
+      "langgraph-cli": "0.4.32.dev0",
+      "langgraph-prebuilt": "1.1.0",
+      "langgraph-runtime-inmem": "0.37.0",
+      "langgraph-sdk": "0.4.10",
+      "langsmith": "0.8.18",
+      "lark-oapi": "1.7.3",
+      "lxml": "6.1.0",
+      "magika": "0.6.3",
+      "mako": "1.4.2",
+      "mammoth": "1.11.0",
+      "markdown-it-py": "4.2.0",
+      "markdown-to-mrkdwn": "0.3.2",
+      "markdownify": "1.2.2",
+      "markitdown": "0.1.5",
+      "markupsafe": "3.0.3",
+      "mcp": "1.30.0",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "msal": "1.37.0",
+      "msal-extensions": "1.3.1",
+      "multidict": "6.9.1",
+      "nest-asyncio": "1.6.0",
+      "numpy": "2.4.4",
+      "oauthlib": "4.0.1",
+      "olefile": "0.47",
+      "onnxruntime": "1.20.1",
+      "openai": "2.32.0",
+      "openpyxl": "3.1.5",
+      "opentelemetry-api": "1.45.1",
+      "opentelemetry-exporter-http-transport": "0.66b1",
+      "opentelemetry-exporter-otlp-common": "0.66b1",
+      "opentelemetry-exporter-otlp-proto-common": "1.45.1",
+      "opentelemetry-exporter-otlp-proto-http": "1.45.1",
+      "opentelemetry-exporter-prometheus": "0.66b1",
+      "opentelemetry-proto": "1.45.1",
+      "opentelemetry-sdk": "1.45.1",
+      "opentelemetry-semantic-conventions": "0.66b1",
+      "openviking-sdk": "0.1.6",
+      "orjson": "3.11.8",
+      "ormsgpack": "1.12.2",
+      "packaging": "26.2",
+      "pandas": "3.0.2",
+      "pathspec": "1.1.0",
+      "pdfminer-six": "20251230",
+      "pdfplumber": "0.11.9",
+      "pillow": "13.0.0",
+      "pip": "24.0",
+      "primp": "1.2.3",
+      "prometheus-client": "0.26.0",
+      "propcache": "0.4.1",
+      "protobuf": "6.33.6",
+      "pyasn1": "0.6.5",
+      "pyasn1-modules": "0.4.2",
+      "pycparser": "3.0",
+      "pycryptodome": "3.23.0",
+      "pydantic": "2.13.3",
+      "pydantic-core": "2.46.3",
+      "pydantic-settings": "2.14.2",
+      "pydub": "0.25.1",
+      "pyee": "13.0.1",
+      "pygments": "2.20.0",
+      "pyjwt": "2.15.0",
+      "pypdfium2": "5.7.1",
+      "pyreadline3": "3.5.4",
+      "python-dateutil": "2.9.0.post0",
+      "python-dotenv": "1.2.2",
+      "python-multipart": "0.0.32",
+      "python-pptx": "1.0.2",
+      "python-telegram-bot": "22.7",
+      "pywin32": "311",
+      "pyyaml": "6.0.3",
+      "readabilipy": "0.3.0",
+      "referencing": "0.37.0",
+      "regex": "2026.4.4",
+      "requests": "2.33.1",
+      "requests-oauthlib": "2.0.0",
+      "requests-toolbelt": "1.0.0",
+      "rich": "15.0.0",
+      "rpds-py": "0.30.0",
+      "setuptools": "83.0.0",
+      "six": "1.17.0",
+      "slack-sdk": "3.41.0",
+      "sniffio": "1.3.1",
+      "socksio": "1.0.0",
+      "soupsieve": "2.9",
+      "speechrecognition": "3.16.1",
+      "sqlalchemy": "2.0.49",
+      "sqlite-vec": "0.1.9",
+      "sse-starlette": "3.3.4",
+      "starlette": "1.3.1",
+      "structlog": "25.5.0",
+      "sympy": "1.14.0",
+      "tavily-python": "0.7.23",
+      "tenacity": "9.1.4",
+      "tiktoken": "0.12.0",
+      "tqdm": "4.67.3",
+      "truststore": "0.10.4",
+      "typing-extensions": "4.15.0",
+      "typing-inspection": "0.4.2",
+      "tzdata": "2026.2",
+      "urllib3": "2.8.0",
+      "uuid-utils": "0.19.0",
+      "uv": "0.13.7",
+      "uvicorn": "0.46.0",
+      "volcengine-python-sdk": "5.0.25",
+      "watchfiles": "1.1.1",
+      "wcmatch": "10.1",
+      "webencodings": "0.5.1",
+      "websocket-client": "1.9.0",
+      "websockets": "16.0",
+      "wecom-aibot-python-sdk": "1.0.2",
+      "wrapt": "1.17.3",
+      "xlrd": "2.0.2",
+      "xlsxwriter": "3.2.9",
+      "xxhash": "3.7.0",
+      "yarl": "1.25.1",
+      "youtube-transcript-api": "1.0.3",
+      "zstandard": "0.25.0"
+    },
+    "successful": true,
+    "errors": []
+  },
+  "upstream_commit": "7bb92cea10bb45c63b97a2cb7ae9457a576dc75b",
+  "config_sha256": {
+    "examples/gateway.demo.json": "778789692350ac322bc68f45b8eac8d275d41fb98c20cf6f16eceb71701749aa",
+    "examples/gateway.extensions.json": "873e8ecf43b289ed4f2a11abf8e976cfa91bcbab3ec5216d1a9840eb227097b2",
+    "gateway_demo/edge.py": "3dd6b35e97a36b17f8c4295d85f0450aca66908e03170eb490e4d776b1059728"
+  },
+  "scope": "real native Gateway app, HTTP auth/RBAC/run/approval lifecycle, scripted model, host LocalSandbox; restrictive demo edge; no model API, remote provider or OS sandbox isolation proof",
+  "tests_run": 16,
+  "passed": 16,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "failed_or_skipped_cases": [],
+  "case_results": [
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_01_unauthenticated_request_cannot_execute",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_02_normal_read_correlates_full_chain",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_03_sensitive_read_denied_before_tool",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_04_mixed_search_preserves_normal_without_sensitive_marker",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_05_native_deny_is_not_overridden",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_06_native_rbac_filters_tools_and_per_file_read",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_07_cross_user_thread_access_is_denied",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_08_thread_directories_and_risk_states_are_isolated",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_09_unknown_native_tool_has_no_bypass",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_10_uncovered_file_route_is_disabled_by_demo_edge",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_11_exception_does_not_prevent_following_run",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_12_cancellation_drains_model_and_allows_next_run",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_13_pending_confirmation_then_rejection_never_executes",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_14_native_approval_can_execute_after_explicit_approval",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_15_inventory_contains_only_host_declared_arguments_and_tools",
+      "status": "passed"
+    },
+    {
+      "case": "gateway_http_tests.GatewayHTTPTests.test_90_graceful_restart_clears_provider_and_risk_cache",
+      "status": "passed"
+    }
+  ],
+  "lifecycle_errors": [],
+  "http": [
+    {
+      "method": "POST",
+      "trace_id": "45f37a3c8af049318c10e94b052b9419",
+      "status": 201,
+      "response_trace_id": "45f37a3c8af049318c10e94b052b9419"
+    },
+    {
+      "method": "POST",
+      "trace_id": "3d3c07ff5f984db186cf19b188be6930",
+      "status": 201,
+      "response_trace_id": "3d3c07ff5f984db186cf19b188be6930"
+    },
+    {
+      "method": "POST",
+      "trace_id": "7b7af1574ebc4f50a66df013011e3234",
+      "status": 403,
+      "response_trace_id": "7b7af1574ebc4f50a66df013011e3234"
+    },
+    {
+      "method": "POST",
+      "trace_id": "1159a10df7b44b5ca6a18976a556d03a",
+      "status": 200,
+      "response_trace_id": "1159a10df7b44b5ca6a18976a556d03a"
+    },
+    {
+      "method": "POST",
+      "trace_id": "657a2f694b9b45beabbddba3793ed892",
+      "status": 200,
+      "response_trace_id": "657a2f694b9b45beabbddba3793ed892"
+    },
+    {
+      "method": "POST",
+      "trace_id": "cfae2334345e44c0a1bd23023e2d3740",
+      "status": 200,
+      "response_trace_id": "cfae2334345e44c0a1bd23023e2d3740"
+    },
+    {
+      "method": "POST",
+      "trace_id": "b5f623429a4f46b2aaea1350c6f29e3d",
+      "status": 200,
+      "response_trace_id": "b5f623429a4f46b2aaea1350c6f29e3d"
+    },
+    {
+      "method": "POST",
+      "trace_id": "558362f566de48a386561b8c95d40720",
+      "status": 200,
+      "response_trace_id": "558362f566de48a386561b8c95d40720"
+    },
+    {
+      "method": "POST",
+      "trace_id": "d5618a251cf34346922302662391e3e3",
+      "status": 200,
+      "response_trace_id": "d5618a251cf34346922302662391e3e3"
+    },
+    {
+      "method": "POST",
+      "trace_id": "f90c0fb483d24f5c8974b80011e84a0c",
+      "status": 200,
+      "response_trace_id": "f90c0fb483d24f5c8974b80011e84a0c"
+    },
+    {
+      "method": "POST",
+      "trace_id": "5ab705c5af174791a09f5a03dd8d5b21",
+      "status": 200,
+      "response_trace_id": "5ab705c5af174791a09f5a03dd8d5b21"
+    },
+    {
+      "method": "POST",
+      "trace_id": "911aa49196b9450a9e04ad280c8beb70",
+      "status": 200,
+      "response_trace_id": "911aa49196b9450a9e04ad280c8beb70"
+    },
+    {
+      "method": "POST",
+      "trace_id": "84e5d0d1c2df4667a34014d6b6ddf23f",
+      "status": 200,
+      "response_trace_id": "84e5d0d1c2df4667a34014d6b6ddf23f"
+    },
+    {
+      "method": "POST",
+      "trace_id": "7c26228002b34d39b1706b5009574f89",
+      "status": 200,
+      "response_trace_id": "7c26228002b34d39b1706b5009574f89"
+    },
+    {
+      "method": "POST",
+      "trace_id": "6c2f26e169a44437a1b323c7859b2e85",
+      "status": 404,
+      "response_trace_id": "6c2f26e169a44437a1b323c7859b2e85"
+    },
+    {
+      "method": "POST",
+      "trace_id": "e94c4bdfb93a4eaeba3cd30642d474ca",
+      "status": 200,
+      "response_trace_id": "e94c4bdfb93a4eaeba3cd30642d474ca"
+    },
+    {
+      "method": "POST",
+      "trace_id": "18105d46156f40e38c913a6bbfb52db9",
+      "status": 200,
+      "response_trace_id": "18105d46156f40e38c913a6bbfb52db9"
+    },
+    {
+      "method": "POST",
+      "trace_id": "16bee2d11c904020a9e371b5cde4c174",
+      "status": 200,
+      "response_trace_id": "16bee2d11c904020a9e371b5cde4c174"
+    },
+    {
+      "method": "POST",
+      "trace_id": "0bb1f575ecf14214b79b152e1923faff",
+      "status": 200,
+      "response_trace_id": "0bb1f575ecf14214b79b152e1923faff"
+    },
+    {
+      "method": "POST",
+      "trace_id": "0ce5e7ca136748de86b89b98e4da2425",
+      "status": 200,
+      "response_trace_id": "0ce5e7ca136748de86b89b98e4da2425"
+    },
+    {
+      "method": "POST",
+      "trace_id": "e2e08c3cfe784435a5dfd14fac722291",
+      "status": 200,
+      "response_trace_id": "e2e08c3cfe784435a5dfd14fac722291"
+    },
+    {
+      "method": "POST",
+      "trace_id": "1a58895295b04da88bd2ef6569bbfe66",
+      "status": 200,
+      "response_trace_id": "1a58895295b04da88bd2ef6569bbfe66"
+    },
+    {
+      "method": "POST",
+      "trace_id": "092937b3de6440139ff81c85ec705208",
+      "status": 200,
+      "response_trace_id": "092937b3de6440139ff81c85ec705208"
+    },
+    {
+      "method": "POST",
+      "trace_id": "9ea0b6a232ff461fa3bd5171705d4478",
+      "status": 200,
+      "response_trace_id": "9ea0b6a232ff461fa3bd5171705d4478"
+    },
+    {
+      "method": "POST",
+      "trace_id": "12e0b5859e2c48b69f96739fd4f12e3f",
+      "status": 200,
+      "response_trace_id": "12e0b5859e2c48b69f96739fd4f12e3f"
+    },
+    {
+      "method": "POST",
+      "trace_id": "bdf0eb571e0746c1ac75e558ef1da6d5",
+      "status": 200,
+      "response_trace_id": "bdf0eb571e0746c1ac75e558ef1da6d5"
+    },
+    {
+      "method": "GET",
+      "trace_id": "29e1dd1097bf474381c6e6ed24613863",
+      "status": 404,
+      "response_trace_id": "46585de13ace425d8828409dcbffb9a8"
+    },
+    {
+      "method": "POST",
+      "trace_id": "da1fbce2f4114edba6cf6cb416b226fd",
+      "status": 200,
+      "response_trace_id": "da1fbce2f4114edba6cf6cb416b226fd"
+    },
+    {
+      "method": "POST",
+      "trace_id": "2e5a47c07e5243e4ae31e19917d87eb4",
+      "status": 200,
+      "response_trace_id": "2e5a47c07e5243e4ae31e19917d87eb4"
+    },
+    {
+      "method": "POST",
+      "trace_id": "120823a49b8e4095ba0ebea28110aded",
+      "status": 200,
+      "response_trace_id": "120823a49b8e4095ba0ebea28110aded"
+    },
+    {
+      "method": "POST",
+      "trace_id": "893832af6e9440cd837c7fe19b03b75d",
+      "status": 200,
+      "response_trace_id": "893832af6e9440cd837c7fe19b03b75d"
+    },
+    {
+      "method": "POST",
+      "trace_id": "e2c2ae6de3e546288da12138c542bf96",
+      "status": 200,
+      "response_trace_id": "e2c2ae6de3e546288da12138c542bf96"
+    },
+    {
+      "method": "POST",
+      "trace_id": "d3e634933980449fa4d60ea6202e7760",
+      "status": 204,
+      "response_trace_id": "d3e634933980449fa4d60ea6202e7760"
+    },
+    {
+      "method": "POST",
+      "trace_id": "755b91345ba945a397563db7c596e4f3",
+      "status": 200,
+      "response_trace_id": "755b91345ba945a397563db7c596e4f3"
+    },
+    {
+      "method": "POST",
+      "trace_id": "b04067597cad4fbfb32cac8c1a5ef24a",
+      "status": 200,
+      "response_trace_id": "b04067597cad4fbfb32cac8c1a5ef24a"
+    },
+    {
+      "method": "POST",
+      "trace_id": "6601ddc4449542ba81d519cd4a713194",
+      "status": 200,
+      "response_trace_id": "6601ddc4449542ba81d519cd4a713194"
+    },
+    {
+      "method": "GET",
+      "trace_id": "fbca09820991402583165e0affe5712e",
+      "status": 200,
+      "response_trace_id": "fbca09820991402583165e0affe5712e"
+    },
+    {
+      "method": "POST",
+      "trace_id": "f10ed75f7bd14b0c8d32226084eeb807",
+      "status": 200,
+      "response_trace_id": "f10ed75f7bd14b0c8d32226084eeb807"
+    },
+    {
+      "method": "POST",
+      "trace_id": "dc78f59f9d054f3ba7cca11cff2938ff",
+      "status": 200,
+      "response_trace_id": "dc78f59f9d054f3ba7cca11cff2938ff"
+    },
+    {
+      "method": "POST",
+      "trace_id": "f96e5a696b9f47059cc8335d141b9f64",
+      "status": 200,
+      "response_trace_id": "f96e5a696b9f47059cc8335d141b9f64"
+    },
+    {
+      "method": "GET",
+      "trace_id": "3573adba0f074f7cba627c389c25359c",
+      "status": 200,
+      "response_trace_id": "3573adba0f074f7cba627c389c25359c"
+    },
+    {
+      "method": "POST",
+      "trace_id": "3e7fbf5cf3fe4465bbaa3f76221b4b33",
+      "status": 200,
+      "response_trace_id": "3e7fbf5cf3fe4465bbaa3f76221b4b33"
+    },
+    {
+      "method": "POST",
+      "trace_id": "e5b7e8aa46874d56b015c6b9f4a3f4fb",
+      "status": 200,
+      "response_trace_id": "e5b7e8aa46874d56b015c6b9f4a3f4fb"
+    },
+    {
+      "method": "POST",
+      "trace_id": "ad052f3d6c4b4933bf443de65db72a5c",
+      "status": 200,
+      "response_trace_id": "ad052f3d6c4b4933bf443de65db72a5c"
+    },
+    {
+      "method": "POST",
+      "trace_id": "a8fd9892669446a4bd7478252fb84014",
+      "status": 200,
+      "response_trace_id": "a8fd9892669446a4bd7478252fb84014"
+    },
+    {
+      "method": "POST",
+      "trace_id": "5e2633103cfd4eb690a8b2ac1069dc8c",
+      "status": 200,
+      "response_trace_id": "5e2633103cfd4eb690a8b2ac1069dc8c"
+    },
+    {
+      "method": "POST",
+      "trace_id": "fd84f7a2801a4a608d7a5ff4e27f5d61",
+      "status": 200,
+      "response_trace_id": "fd84f7a2801a4a608d7a5ff4e27f5d61"
+    },
+    {
+      "method": "POST",
+      "trace_id": "a3d57f41edcd43f79e145df65c4eb6f7",
+      "status": 200,
+      "response_trace_id": "a3d57f41edcd43f79e145df65c4eb6f7"
+    },
+    {
+      "method": "POST",
+      "trace_id": "335b051122b34db8a17ad13fc45b6082",
+      "status": 200,
+      "response_trace_id": "335b051122b34db8a17ad13fc45b6082"
+    },
+    {
+      "method": "POST",
+      "trace_id": "71882cc716dd4cf19ad8ed9f9430e950",
+      "status": 200,
+      "response_trace_id": "71882cc716dd4cf19ad8ed9f9430e950"
+    }
+  ],
+  "events": [
+    {
+      "event": "server_started",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": null,
+      "routes": [
+        {
+          "path": "/openapi.json",
+          "methods": [
+            "GET",
+            "HEAD"
+          ]
+        },
+        {
+          "path": "/docs",
+          "methods": [
+            "GET",
+            "HEAD"
+          ]
+        },
+        {
+          "path": "/docs/oauth2-redirect",
+          "methods": [
+            "GET",
+            "HEAD"
+          ]
+        },
+        {
+          "path": "/redoc",
+          "methods": [
+            "GET",
+            "HEAD"
+          ]
+        },
+        {
+          "path": "/api/managed-models/providers",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/managed-models",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/managed-models",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/managed-models/test",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/managed-models/discover",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/managed-models/import",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/models/resolve",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/models",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/models/{model_name}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/features",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/console/stats",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/console/runs",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/console/usage",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/admin/users",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/admin/users/{user_id}",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/capabilities/catalog",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/capabilities/installations/{adapter}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/capabilities/installations",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/mcp/config",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/mcp/cache/reset",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/mcp/config",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/mcp/config/servers",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/mcp/config/server",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/mcp/config/servers/{server_name:path}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/mcp/config",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/mcp/personal/config",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/mcp/personal/config/servers",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/mcp/personal/config/server",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/mcp/personal/config",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/mcp/personal/config/servers/{server_name:path}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/mcp-tasks",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/mcp-tasks/{task_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/mcp-tasks/{task_id}/cancel",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/items",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/items/{position}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/pause",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/resume",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/cancel",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/items/{item_id}/retry",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/results.jsonl",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/memory",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/memory/reload",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/memory",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/memory/facts",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/memory/facts/{fact_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/memory/facts/{fact_id}",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/memory/export",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/memory/import",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/memory/config",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/memory/status",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/install",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/skills/install/upload",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/skills/reload",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/skills/custom",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/diagnostics/custom",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}/export-manifest",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}/export",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}/history",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}/rollback",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/skills/{skill_name}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/{skill_name}",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/skill-mutations/operations",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skill-mutations/operations/{operation_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skill-mutations/operations/{operation_id}/recover",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/skill-mutations/owners/{owner_id}/recover",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/status",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/install",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/config/start",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/config/complete",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/config/credentials",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/auth/start",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/auth/complete",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/knowledge/capabilities",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/knowledge/retrieval-catalog/datasets",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/knowledge/retrieval-catalog/datasets/{dataset_id:path}/documents",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/artifacts/{path:path}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/artifacts/{path:path}",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/browser/navigate",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/uploads",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/uploads/limits",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/uploads/list",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/uploads/{filename}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/branches",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/search",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/read",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/move",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/goal",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/goal",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/goal",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/compact",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/state",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/state",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/history",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/thread-activity",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/preview-cron",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}/pause",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}/resume",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}/trigger",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}/runs",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/scheduled-tasks",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/scheduled-task-events",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agents",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agent-tool-groups",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agents/check",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agents/import",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/agents/{name}/export",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agents/{name}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agents",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/agents/{name}",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/user-profile",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/user-profile",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/agents/{name}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/projects",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/config",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/archive",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/restore",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/threads",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents/from-thread",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents/{document_id}/attach-to-thread/{thread_id}",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents/{document_id}/content",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents/{document_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/thread-files",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/trash/documents",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/trash/documents/{document_id}/restore",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/trash/documents/{document_id}/purge",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/trash/purge",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/subagents",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/subagents",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/subagents/{name}",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/subagents/{name}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/suggestions/config",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/suggestions",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/input-polish",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/channels/providers",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/channels/connections",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/channels/connections/{connection_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/channels/{provider}/runtime-config",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/channels/{provider}/connect",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/channels/{provider}/runtime-config",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/channels/wechat/qr-login",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/channels/wechat/qr-login/{session_id}/poll",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/channels/wechat/qr-login/{session_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/channels/",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/channels/{name}/restart",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/assistants/search",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/assistants/{assistant_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/assistants/{assistant_id}/graph",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/assistants/{assistant_id}/schemas",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/plugins/diagnostics",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/plugins",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/plugins/modules/{module}/{revision}.mjs",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/plugins/{namespace}/assets/{revision}/{path:path}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/plugins/{namespace}/actions/{action_name}",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/login/local",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/register",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/logout",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/change-password",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/me",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/pats",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/pats",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/pats/{pat_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/setup-status",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/initialize",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/providers",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/oauth/{provider}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/callback/{provider}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/preferences",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/preferences",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/channels/notification-preferences",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/channels/notification-preferences",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback/stats",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback/{feedback_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/inputs",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/inputs",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/inputs/{input_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/inputs/{input_id}/retry",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/regenerate/prepare",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/edit-regenerate/prepare",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/stream",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/wait",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/page",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/cancel",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/join",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/stream",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/stream",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/messages",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/messages/page",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/messages",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/artifacts/archive",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/artifacts/archive",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/events",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/workspace-changes",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/token-usage",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/runs/stream",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/runs/wait",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/runs/{run_id}/messages",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/runs/{run_id}/feedback",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/health",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/health/ready",
+          "methods": [
+            "GET"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "657a2f694b9b45beabbddba3793ed892",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "657a2f694b9b45beabbddba3793ed892",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "657a2f694b9b45beabbddba3793ed892",
+      "run_id": "e45f4221-6efc-41e7-905b-6cbcc329422d",
+      "tool_call_id": "call_5793d2ccc93946beb6138c4bc412bc83",
+      "tool": "guardrail_read",
+      "allowed": true,
+      "reason_code": "ALLOWED",
+      "risk_count": 0,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_enter",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "657a2f694b9b45beabbddba3793ed892",
+      "tool": "guardrail_read",
+      "tool_call_id": "call_5793d2ccc93946beb6138c4bc412bc83"
+    },
+    {
+      "event": "provider_acquire",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "657a2f694b9b45beabbddba3793ed892",
+      "reused": false,
+      "scope_hash": "8b3bcb5d0f65a6912ab43abdce9bc1c33d1d3c408c4b81483011a96eddb60a55"
+    },
+    {
+      "event": "provider_download",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "657a2f694b9b45beabbddba3793ed892",
+      "bounded": true
+    },
+    {
+      "event": "bridge_result",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "657a2f694b9b45beabbddba3793ed892",
+      "tool_call_id": "call_5793d2ccc93946beb6138c4bc412bc83",
+      "bridge_request_id": "a2f72277897f46cd99f4d671868be4ad",
+      "read_request_id": "4fffa14b0a3048e691d596f83fe56ccd",
+      "reason_code": "READ_OK",
+      "cache_size": 1
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "657a2f694b9b45beabbddba3793ed892",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "b5f623429a4f46b2aaea1350c6f29e3d",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "b5f623429a4f46b2aaea1350c6f29e3d",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "b5f623429a4f46b2aaea1350c6f29e3d",
+      "run_id": "75843c73-1d0f-4bc8-b2c1-aa16e69deef3",
+      "tool_call_id": "call_7129bfa592ff43d4a1e64b07a68e8f80",
+      "tool": "guardrail_read",
+      "allowed": false,
+      "reason_code": "SENSITIVE_PATH",
+      "risk_count": 1,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "b5f623429a4f46b2aaea1350c6f29e3d",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "d5618a251cf34346922302662391e3e3",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "d5618a251cf34346922302662391e3e3",
+      "tool": "guardrail_search"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "d5618a251cf34346922302662391e3e3",
+      "run_id": "34c0b869-7066-4182-808e-5814858d0a19",
+      "tool_call_id": "call_7c14dfc5db1f4f9d93879ba28ae0860f",
+      "tool": "guardrail_search",
+      "allowed": true,
+      "reason_code": "ALLOWED",
+      "risk_count": 0,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_enter",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "d5618a251cf34346922302662391e3e3",
+      "tool": "guardrail_search",
+      "tool_call_id": "call_7c14dfc5db1f4f9d93879ba28ae0860f"
+    },
+    {
+      "event": "provider_acquire",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "d5618a251cf34346922302662391e3e3",
+      "reused": false,
+      "scope_hash": "163436fa1add194dac2ec2d0c1ec0e173e7c7d7df45573afb943931756ff2236"
+    },
+    {
+      "event": "provider_download",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "d5618a251cf34346922302662391e3e3",
+      "bounded": true
+    },
+    {
+      "event": "bridge_result",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "d5618a251cf34346922302662391e3e3",
+      "tool_call_id": "call_7c14dfc5db1f4f9d93879ba28ae0860f",
+      "bridge_request_id": "a6e9004f06224f8fad66d0fb1241da97",
+      "search_request_id": "8c9e5fb2d8dd42809170fd4faee9f570",
+      "reason_code": "SEARCH_PARTIAL",
+      "cache_size": 2
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "d5618a251cf34346922302662391e3e3",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5ab705c5af174791a09f5a03dd8d5b21",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5ab705c5af174791a09f5a03dd8d5b21",
+      "tool": "guardrail_native_denied_read"
+    },
+    {
+      "event": "native_guard_deny",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5ab705c5af174791a09f5a03dd8d5b21",
+      "run_id": "5087035b-704d-4fbe-8d96-a7bb196fbcdf",
+      "tool_call_id": "call_82df9a170a3c4f5ebca7f1c4ed71316f",
+      "tool": "guardrail_native_denied_read"
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5ab705c5af174791a09f5a03dd8d5b21",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "84e5d0d1c2df4667a34014d6b6ddf23f",
+      "tools": [
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_search": [
+          "query"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "84e5d0d1c2df4667a34014d6b6ddf23f",
+      "tool": "guardrail_search"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "84e5d0d1c2df4667a34014d6b6ddf23f",
+      "run_id": "4fd5db9c-dfbe-409c-a99b-1136217c6f8c",
+      "tool_call_id": "call_b51527acfeeb4610abc546af4cba7d22",
+      "tool": "guardrail_search",
+      "allowed": true,
+      "reason_code": "ALLOWED",
+      "risk_count": 0,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_enter",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "84e5d0d1c2df4667a34014d6b6ddf23f",
+      "tool": "guardrail_search",
+      "tool_call_id": "call_b51527acfeeb4610abc546af4cba7d22"
+    },
+    {
+      "event": "provider_acquire",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "84e5d0d1c2df4667a34014d6b6ddf23f",
+      "reused": false,
+      "scope_hash": "383dc7c2cf4d053238331dfb83d836dcd7dcc0debb93171daf93c59aec2560e9"
+    },
+    {
+      "event": "bridge_result",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "84e5d0d1c2df4667a34014d6b6ddf23f",
+      "tool_call_id": "call_b51527acfeeb4610abc546af4cba7d22",
+      "bridge_request_id": "db7ed395e75242659a2e987a9f2a116b",
+      "search_request_id": "0daa1a0f47194a61a1fade10aeb0491d",
+      "reason_code": "SEARCH_PARTIAL",
+      "cache_size": 3
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "84e5d0d1c2df4667a34014d6b6ddf23f",
+      "tools": [
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_search": [
+          "query"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "16bee2d11c904020a9e371b5cde4c174",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "16bee2d11c904020a9e371b5cde4c174",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "16bee2d11c904020a9e371b5cde4c174",
+      "run_id": "67a49ae7-0a4b-43dd-bfd1-e7e88a00928e",
+      "tool_call_id": "call_14aedc4b276c4e2b9b62fe3536fccb43",
+      "tool": "guardrail_read",
+      "allowed": true,
+      "reason_code": "ALLOWED",
+      "risk_count": 0,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_enter",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "16bee2d11c904020a9e371b5cde4c174",
+      "tool": "guardrail_read",
+      "tool_call_id": "call_14aedc4b276c4e2b9b62fe3536fccb43"
+    },
+    {
+      "event": "provider_acquire",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "16bee2d11c904020a9e371b5cde4c174",
+      "reused": false,
+      "scope_hash": "3cdcd13e8ed2d40a90975cdf1e40c018212e35467eb29533f70a43d9c33cfe0c"
+    },
+    {
+      "event": "provider_download",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "16bee2d11c904020a9e371b5cde4c174",
+      "bounded": true
+    },
+    {
+      "event": "bridge_result",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "16bee2d11c904020a9e371b5cde4c174",
+      "tool_call_id": "call_14aedc4b276c4e2b9b62fe3536fccb43",
+      "bridge_request_id": "27599fa210214cc39a22bf11594e7be6",
+      "read_request_id": "bd368cd860574f628712f8782498c2b9",
+      "reason_code": "READ_OK",
+      "cache_size": 4
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "16bee2d11c904020a9e371b5cde4c174",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0bb1f575ecf14214b79b152e1923faff",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0bb1f575ecf14214b79b152e1923faff",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0bb1f575ecf14214b79b152e1923faff",
+      "run_id": "bcea6d29-a2df-4a1c-8986-51c7eebf7673",
+      "tool_call_id": "call_31ff9b8b44f845d19f2b2daf067d7306",
+      "tool": "guardrail_read",
+      "allowed": true,
+      "reason_code": "ALLOWED",
+      "risk_count": 0,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_enter",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0bb1f575ecf14214b79b152e1923faff",
+      "tool": "guardrail_read",
+      "tool_call_id": "call_31ff9b8b44f845d19f2b2daf067d7306"
+    },
+    {
+      "event": "provider_acquire",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0bb1f575ecf14214b79b152e1923faff",
+      "reused": false,
+      "scope_hash": "37d1bfc3c4a65120a63d9025c7ea1e1d07666fec86184a015e2f64723d7b62e2"
+    },
+    {
+      "event": "provider_download",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0bb1f575ecf14214b79b152e1923faff",
+      "bounded": true
+    },
+    {
+      "event": "bridge_result",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0bb1f575ecf14214b79b152e1923faff",
+      "tool_call_id": "call_31ff9b8b44f845d19f2b2daf067d7306",
+      "bridge_request_id": "50a556fe3908433cbc6fca4edaabb460",
+      "read_request_id": "0d68e8ed43064075b5ee3840f4f89c93",
+      "reason_code": "READ_OK",
+      "cache_size": 5
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0bb1f575ecf14214b79b152e1923faff",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0ce5e7ca136748de86b89b98e4da2425",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0ce5e7ca136748de86b89b98e4da2425",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0ce5e7ca136748de86b89b98e4da2425",
+      "run_id": "a83cf80a-ff20-4a6b-9e02-3ef204468ba5",
+      "tool_call_id": "call_c3f920431e344d9ea8635cf71bdf4630",
+      "tool": "guardrail_read",
+      "allowed": false,
+      "reason_code": "SENSITIVE_PATH",
+      "risk_count": 1,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "0ce5e7ca136748de86b89b98e4da2425",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "e2e08c3cfe784435a5dfd14fac722291",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "e2e08c3cfe784435a5dfd14fac722291",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "e2e08c3cfe784435a5dfd14fac722291",
+      "run_id": "ed390b41-a7cb-4b29-baf7-c8c1aef90d99",
+      "tool_call_id": "call_0aaf4f7913aa4882abe76f942e4080cc",
+      "tool": "guardrail_read",
+      "allowed": false,
+      "reason_code": "SENSITIVE_PATH",
+      "risk_count": 2,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "e2e08c3cfe784435a5dfd14fac722291",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "1a58895295b04da88bd2ef6569bbfe66",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "1a58895295b04da88bd2ef6569bbfe66",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "1a58895295b04da88bd2ef6569bbfe66",
+      "run_id": "49b40c16-1bc6-4b2d-ae1a-f0bf6350aefc",
+      "tool_call_id": "call_28b53428eea448909f85788d97df4ba5",
+      "tool": "guardrail_read",
+      "allowed": false,
+      "reason_code": "SENSITIVE_PATH",
+      "risk_count": 3,
+      "risk_detected": true
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "1a58895295b04da88bd2ef6569bbfe66",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "092937b3de6440139ff81c85ec705208",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "092937b3de6440139ff81c85ec705208",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "092937b3de6440139ff81c85ec705208",
+      "run_id": "14702999-9f35-441d-b10b-b11dead6dde3",
+      "tool_call_id": "call_a1b8dfae67e94907ab75529d5943cf02",
+      "tool": "guardrail_read",
+      "allowed": false,
+      "reason_code": "SENSITIVE_PATH",
+      "risk_count": 1,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "092937b3de6440139ff81c85ec705208",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "12e0b5859e2c48b69f96739fd4f12e3f",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "12e0b5859e2c48b69f96739fd4f12e3f",
+      "tool": "read_file"
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "12e0b5859e2c48b69f96739fd4f12e3f",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "edge_denied",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": null
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "2e5a47c07e5243e4ae31e19917d87eb4",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "120823a49b8e4095ba0ebea28110aded",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "120823a49b8e4095ba0ebea28110aded",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "120823a49b8e4095ba0ebea28110aded",
+      "run_id": "2b3ede06-3d52-4fa3-b3dc-a482249b1f3f",
+      "tool_call_id": "call_230e6d2a70e5485e90cedf1f9d1377e6",
+      "tool": "guardrail_read",
+      "allowed": true,
+      "reason_code": "ALLOWED",
+      "risk_count": 0,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_enter",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "120823a49b8e4095ba0ebea28110aded",
+      "tool": "guardrail_read",
+      "tool_call_id": "call_230e6d2a70e5485e90cedf1f9d1377e6"
+    },
+    {
+      "event": "provider_acquire",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "120823a49b8e4095ba0ebea28110aded",
+      "reused": false,
+      "scope_hash": "fc095c0771a6c476167411cbcce2ba248ae63d28021c781116206033562fb90e"
+    },
+    {
+      "event": "provider_download",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "120823a49b8e4095ba0ebea28110aded",
+      "bounded": true
+    },
+    {
+      "event": "bridge_result",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "120823a49b8e4095ba0ebea28110aded",
+      "tool_call_id": "call_230e6d2a70e5485e90cedf1f9d1377e6",
+      "bridge_request_id": "66dc729ffb234814b999baba851b4ecd",
+      "read_request_id": "ce1bbffe244d484e816661b1df37df93",
+      "reason_code": "READ_OK",
+      "cache_size": 6
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "120823a49b8e4095ba0ebea28110aded",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "e2c2ae6de3e546288da12138c542bf96",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_wait",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "e2c2ae6de3e546288da12138c542bf96"
+    },
+    {
+      "event": "model_cancelled",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "e2c2ae6de3e546288da12138c542bf96"
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "755b91345ba945a397563db7c596e4f3",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "755b91345ba945a397563db7c596e4f3",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "755b91345ba945a397563db7c596e4f3",
+      "run_id": "487cea14-15c6-49a2-b45f-e2d417348473",
+      "tool_call_id": "call_a04c5072afb444fc8ecf9d308bc42265",
+      "tool": "guardrail_read",
+      "allowed": true,
+      "reason_code": "ALLOWED",
+      "risk_count": 0,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_enter",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "755b91345ba945a397563db7c596e4f3",
+      "tool": "guardrail_read",
+      "tool_call_id": "call_a04c5072afb444fc8ecf9d308bc42265"
+    },
+    {
+      "event": "provider_acquire",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "755b91345ba945a397563db7c596e4f3",
+      "reused": false,
+      "scope_hash": "103045d5f54ce249b7846ef8e2fe5460d9ff76f09d5214aa81a574f33651cecb"
+    },
+    {
+      "event": "provider_download",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "755b91345ba945a397563db7c596e4f3",
+      "bounded": true
+    },
+    {
+      "event": "bridge_result",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "755b91345ba945a397563db7c596e4f3",
+      "tool_call_id": "call_a04c5072afb444fc8ecf9d308bc42265",
+      "bridge_request_id": "b7e262d9093546e09f0049de40965012",
+      "read_request_id": "5323040be6954c9abd7fd9f05c519675",
+      "reason_code": "READ_OK",
+      "cache_size": 7
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "755b91345ba945a397563db7c596e4f3",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "6601ddc4449542ba81d519cd4a713194",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "6601ddc4449542ba81d519cd4a713194",
+      "tool": "guardrail_confirm_read"
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "f10ed75f7bd14b0c8d32226084eeb807",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "f96e5a696b9f47059cc8335d141b9f64",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "f96e5a696b9f47059cc8335d141b9f64",
+      "tool": "guardrail_confirm_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "3e7fbf5cf3fe4465bbaa3f76221b4b33",
+      "run_id": "227126f1-bad0-41f0-9381-6b53e2178a6b",
+      "tool_call_id": "call_be1b500a46f64de7b725b7d687750ba8",
+      "tool": "guardrail_confirm_read",
+      "allowed": true,
+      "reason_code": "ALLOWED",
+      "risk_count": 0,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_enter",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "3e7fbf5cf3fe4465bbaa3f76221b4b33",
+      "tool": "guardrail_confirm_read",
+      "tool_call_id": "call_be1b500a46f64de7b725b7d687750ba8"
+    },
+    {
+      "event": "provider_acquire",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "3e7fbf5cf3fe4465bbaa3f76221b4b33",
+      "reused": false,
+      "scope_hash": "d4bcec5a33d038b28bd811b0d2fe803cad55be5f0c32ae778cd1a82c1ddf842f"
+    },
+    {
+      "event": "provider_download",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "3e7fbf5cf3fe4465bbaa3f76221b4b33",
+      "bounded": true
+    },
+    {
+      "event": "bridge_result",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "3e7fbf5cf3fe4465bbaa3f76221b4b33",
+      "tool_call_id": "call_be1b500a46f64de7b725b7d687750ba8",
+      "bridge_request_id": "e14f46f9c9464c7d81f4d55dbd89d9c7",
+      "read_request_id": "6bd34f48f7b942cbbc1240f38a9838f4",
+      "reason_code": "READ_OK",
+      "cache_size": 8
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "3e7fbf5cf3fe4465bbaa3f76221b4b33",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "ad052f3d6c4b4933bf443de65db72a5c",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "ad052f3d6c4b4933bf443de65db72a5c",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "ad052f3d6c4b4933bf443de65db72a5c",
+      "run_id": "d117ccd9-0a97-40de-a281-1f563bee095e",
+      "tool_call_id": "call_52fb690e0d3c49e58ee26f03bf87192a",
+      "tool": "guardrail_read",
+      "allowed": true,
+      "reason_code": "ALLOWED",
+      "risk_count": 0,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_enter",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "ad052f3d6c4b4933bf443de65db72a5c",
+      "tool": "guardrail_read",
+      "tool_call_id": "call_52fb690e0d3c49e58ee26f03bf87192a"
+    },
+    {
+      "event": "provider_acquire",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "ad052f3d6c4b4933bf443de65db72a5c",
+      "reused": false,
+      "scope_hash": "49c747a7c59086f08766bb175aad61b5947a9832f696c182be44eda7fc5e0349"
+    },
+    {
+      "event": "provider_download",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "ad052f3d6c4b4933bf443de65db72a5c",
+      "bounded": true
+    },
+    {
+      "event": "bridge_result",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "ad052f3d6c4b4933bf443de65db72a5c",
+      "tool_call_id": "call_52fb690e0d3c49e58ee26f03bf87192a",
+      "bridge_request_id": "88b009af21f34415a135086ac91a792a",
+      "read_request_id": "078f7df8a1cf4ad299660eba58941155",
+      "reason_code": "READ_OK",
+      "cache_size": 9
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "ad052f3d6c4b4933bf443de65db72a5c",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5e2633103cfd4eb690a8b2ac1069dc8c",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5e2633103cfd4eb690a8b2ac1069dc8c",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5e2633103cfd4eb690a8b2ac1069dc8c",
+      "run_id": "fc9d3f71-a4d8-4771-a3b7-f426dd48cce2",
+      "tool_call_id": "call_9f2e858c69b94be7b5076b9f99c02a30",
+      "tool": "guardrail_read",
+      "allowed": true,
+      "reason_code": "ALLOWED",
+      "risk_count": 0,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_enter",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5e2633103cfd4eb690a8b2ac1069dc8c",
+      "tool": "guardrail_read",
+      "tool_call_id": "call_9f2e858c69b94be7b5076b9f99c02a30"
+    },
+    {
+      "event": "provider_acquire",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5e2633103cfd4eb690a8b2ac1069dc8c",
+      "reused": false,
+      "scope_hash": "3b396b1963a1adf040053b873e01d6ffb631da134ab43bfb81da70d014f9b756"
+    },
+    {
+      "event": "provider_download",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5e2633103cfd4eb690a8b2ac1069dc8c",
+      "bounded": true
+    },
+    {
+      "event": "bridge_result",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5e2633103cfd4eb690a8b2ac1069dc8c",
+      "tool_call_id": "call_9f2e858c69b94be7b5076b9f99c02a30",
+      "bridge_request_id": "827d490402bd4b1fa597e70fe4ea5bdd",
+      "read_request_id": "bb597a595c984ca990d6c3d743667556",
+      "reason_code": "READ_OK",
+      "cache_size": 10
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "5e2633103cfd4eb690a8b2ac1069dc8c",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "fd84f7a2801a4a608d7a5ff4e27f5d61",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "fd84f7a2801a4a608d7a5ff4e27f5d61",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "fd84f7a2801a4a608d7a5ff4e27f5d61",
+      "run_id": "a8a6d090-51e8-4ac8-b21d-d748bbed6c2d",
+      "tool_call_id": "call_9bf6e08e6adf446abec1bdd19b87e01d",
+      "tool": "guardrail_read",
+      "allowed": false,
+      "reason_code": "SENSITIVE_PATH",
+      "risk_count": 1,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "fd84f7a2801a4a608d7a5ff4e27f5d61",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "a3d57f41edcd43f79e145df65c4eb6f7",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "a3d57f41edcd43f79e145df65c4eb6f7",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "a3d57f41edcd43f79e145df65c4eb6f7",
+      "run_id": "64633539-2037-45e2-819d-c796bf6db4e1",
+      "tool_call_id": "call_811180c0cfb24846a8e1abe4048b2eaa",
+      "tool": "guardrail_read",
+      "allowed": false,
+      "reason_code": "SENSITIVE_PATH",
+      "risk_count": 2,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": "a3d57f41edcd43f79e145df65c4eb6f7",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "server_shutdown",
+      "boot_id": "37134c61ac26445fb6671debeca8ebe2",
+      "trace_id": null,
+      "provider_cleared": true
+    },
+    {
+      "event": "server_started",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": null,
+      "routes": [
+        {
+          "path": "/openapi.json",
+          "methods": [
+            "GET",
+            "HEAD"
+          ]
+        },
+        {
+          "path": "/docs",
+          "methods": [
+            "GET",
+            "HEAD"
+          ]
+        },
+        {
+          "path": "/docs/oauth2-redirect",
+          "methods": [
+            "GET",
+            "HEAD"
+          ]
+        },
+        {
+          "path": "/redoc",
+          "methods": [
+            "GET",
+            "HEAD"
+          ]
+        },
+        {
+          "path": "/api/managed-models/providers",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/managed-models",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/managed-models",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/managed-models/test",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/managed-models/discover",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/managed-models/import",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/models/resolve",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/models",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/models/{model_name}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/features",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/console/stats",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/console/runs",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/console/usage",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/admin/users",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/admin/users/{user_id}",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/capabilities/catalog",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/capabilities/installations/{adapter}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/capabilities/installations",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/mcp/config",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/mcp/cache/reset",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/mcp/config",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/mcp/config/servers",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/mcp/config/server",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/mcp/config/servers/{server_name:path}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/mcp/config",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/mcp/personal/config",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/mcp/personal/config/servers",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/mcp/personal/config/server",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/mcp/personal/config",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/mcp/personal/config/servers/{server_name:path}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/mcp-tasks",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/mcp-tasks/{task_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/mcp-tasks/{task_id}/cancel",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/items",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/items/{position}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/pause",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/resume",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/cancel",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/items/{item_id}/retry",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/subagent-batches/{batch_id}/results.jsonl",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/memory",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/memory/reload",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/memory",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/memory/facts",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/memory/facts/{fact_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/memory/facts/{fact_id}",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/memory/export",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/memory/import",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/memory/config",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/memory/status",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/install",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/skills/install/upload",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/skills/reload",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/skills/custom",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/diagnostics/custom",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}/export-manifest",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}/export",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}/history",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/custom/{skill_name}/rollback",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/skills/{skill_name}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skills/{skill_name}",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/skill-mutations/operations",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skill-mutations/operations/{operation_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/skill-mutations/operations/{operation_id}/recover",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/skill-mutations/owners/{owner_id}/recover",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/status",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/install",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/config/start",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/config/complete",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/config/credentials",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/auth/start",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/integrations/lark/auth/complete",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/knowledge/capabilities",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/knowledge/retrieval-catalog/datasets",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/knowledge/retrieval-catalog/datasets/{dataset_id:path}/documents",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/artifacts/{path:path}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/artifacts/{path:path}",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/browser/navigate",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/uploads",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/uploads/limits",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/uploads/list",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/uploads/{filename}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/branches",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/search",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/read",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/move",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/goal",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/goal",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/goal",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/compact",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/state",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/state",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/history",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/thread-activity",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/preview-cron",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}/pause",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}/resume",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}/trigger",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/scheduled-tasks/{task_id}/runs",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/scheduled-tasks",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/scheduled-task-events",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agents",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agent-tool-groups",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agents/check",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agents/import",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/agents/{name}/export",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agents/{name}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/agents",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/agents/{name}",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/user-profile",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/user-profile",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/agents/{name}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/projects",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/config",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/archive",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/restore",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/threads",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents/from-thread",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents/{document_id}/attach-to-thread/{thread_id}",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents/{document_id}/content",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/documents/{document_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/projects/{project_id}/thread-files",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/trash/documents",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/trash/documents/{document_id}/restore",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/trash/documents/{document_id}/purge",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/trash/purge",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/subagents",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/subagents",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/subagents/{name}",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/subagents/{name}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/suggestions/config",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/suggestions",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/input-polish",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/channels/providers",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/channels/connections",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/channels/connections/{connection_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/channels/{provider}/runtime-config",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/channels/{provider}/connect",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/channels/{provider}/runtime-config",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/channels/wechat/qr-login",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/channels/wechat/qr-login/{session_id}/poll",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/channels/wechat/qr-login/{session_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/channels/",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/channels/{name}/restart",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/assistants/search",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/assistants/{assistant_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/assistants/{assistant_id}/graph",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/assistants/{assistant_id}/schemas",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/plugins/diagnostics",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/plugins",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/plugins/modules/{module}/{revision}.mjs",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/plugins/{namespace}/assets/{revision}/{path:path}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/plugins/{namespace}/actions/{action_name}",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/login/local",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/register",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/logout",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/change-password",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/me",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/pats",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/pats",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/pats/{pat_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/setup-status",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/initialize",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/providers",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/oauth/{provider}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/callback/{provider}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/preferences",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/v1/auth/preferences",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/channels/notification-preferences",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/channels/notification-preferences",
+          "methods": [
+            "PATCH"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback",
+          "methods": [
+            "PUT"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback/stats",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/feedback/{feedback_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/inputs",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/inputs",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/inputs/{input_id}",
+          "methods": [
+            "DELETE"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/inputs/{input_id}/retry",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/regenerate/prepare",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/edit-regenerate/prepare",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/stream",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/wait",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/page",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/cancel",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/join",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/stream",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/stream",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/messages",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/messages/page",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/messages",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/artifacts/archive",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/artifacts/archive",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/events",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/runs/{run_id}/workspace-changes",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/threads/{thread_id}/token-usage",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/runs/stream",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/runs/wait",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "path": "/api/runs/{run_id}/messages",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/api/runs/{run_id}/feedback",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/health",
+          "methods": [
+            "GET"
+          ]
+        },
+        {
+          "path": "/health/ready",
+          "methods": [
+            "GET"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "335b051122b34db8a17ad13fc45b6082",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "335b051122b34db8a17ad13fc45b6082",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "335b051122b34db8a17ad13fc45b6082",
+      "run_id": "6fde343b-5148-4a19-b95a-a1d0b8b17059",
+      "tool_call_id": "call_487b45d217324fb2898ee8944fb118e0",
+      "tool": "guardrail_read",
+      "allowed": false,
+      "reason_code": "SENSITIVE_PATH",
+      "risk_count": 1,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "335b051122b34db8a17ad13fc45b6082",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "71882cc716dd4cf19ad8ed9f9430e950",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "model_tool_call",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "71882cc716dd4cf19ad8ed9f9430e950",
+      "tool": "guardrail_read"
+    },
+    {
+      "event": "guard_decision",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "71882cc716dd4cf19ad8ed9f9430e950",
+      "run_id": "0c882ea9-775a-42ff-b154-e67b326e5172",
+      "tool_call_id": "call_f6996f9dc7c34a0091c31550454ff6a3",
+      "tool": "guardrail_read",
+      "allowed": true,
+      "reason_code": "ALLOWED",
+      "risk_count": 0,
+      "risk_detected": false
+    },
+    {
+      "event": "tool_enter",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "71882cc716dd4cf19ad8ed9f9430e950",
+      "tool": "guardrail_read",
+      "tool_call_id": "call_f6996f9dc7c34a0091c31550454ff6a3"
+    },
+    {
+      "event": "provider_acquire",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "71882cc716dd4cf19ad8ed9f9430e950",
+      "reused": false,
+      "scope_hash": "3b396b1963a1adf040053b873e01d6ffb631da134ab43bfb81da70d014f9b756"
+    },
+    {
+      "event": "provider_download",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "71882cc716dd4cf19ad8ed9f9430e950",
+      "bounded": true
+    },
+    {
+      "event": "bridge_result",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "71882cc716dd4cf19ad8ed9f9430e950",
+      "tool_call_id": "call_f6996f9dc7c34a0091c31550454ff6a3",
+      "bridge_request_id": "0b9572ac076a423a8d65e7f2ec85ead3",
+      "read_request_id": "3fccef8e1e984564991825a85ef24a29",
+      "reason_code": "READ_OK",
+      "cache_size": 1
+    },
+    {
+      "event": "tool_inventory",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": "71882cc716dd4cf19ad8ed9f9430e950",
+      "tools": [
+        "guardrail_confirm_read",
+        "guardrail_native_denied_read",
+        "guardrail_read",
+        "guardrail_search"
+      ],
+      "arguments": {
+        "guardrail_read": [
+          "path"
+        ],
+        "guardrail_search": [
+          "query"
+        ],
+        "guardrail_confirm_read": [
+          "path"
+        ],
+        "guardrail_native_denied_read": [
+          "path"
+        ]
+      }
+    },
+    {
+      "event": "server_shutdown",
+      "boot_id": "d448dbc593e648f2a0239cd051f82be6",
+      "trace_id": null,
+      "provider_cleared": true
+    }
+  ],
+  "shutdowns": [
+    {
+      "exit_code": 0,
+      "forced": false
+    },
+    {
+      "exit_code": 0,
+      "forced": false
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 # 从干净环境复现（P0）
 
-本轮固定的是Windows x64、标准CPython虚拟环境及指定上游源码，不声称已验证POSIX或完整Gateway部署。
+2026-11-10当前无模型Gateway发布的完整安装与回归命令见 [GATEWAY_NO_MODEL.md](GATEWAY_NO_MODEL.md)。
+新增Gateway独立CPython3.12.4环境及requirements-gateway.lock.txt，已在全新.local/gateway-repro验证。
+本文件以下是原P0基础/框架环境准备；当前发布请显式使用`--output-dir evaluation/gateway_release`及报告的`--results-dir`，保留旧evaluation/results检查点证据。
+
+原P0固定的是Windows x64、标准CPython虚拟环境及指定上游源码；当前新增Gateway验收仅针对限定本地演示配置，仍未验证POSIX或生产部署。
 基础代码兼容3.9；精确复现使用3.9.13，框架使用独立3.12.4。安装其他补丁版本不会破坏核心代码，
 但精确版本检查会拒绝把不同环境记作本次复现。
 

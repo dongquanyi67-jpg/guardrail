@@ -15,5 +15,12 @@
     "system": "Windows",
     "requirements": "requirements-integration.lock.txt"
   },
-  "observed_git_version": "2.56.0.windows.4"
+  "observed_git_version": "2.56.0.windows.4",
+  "gateway": {
+    "python_version": "3.12.4",
+    "implementation": "CPython",
+    "architecture_bits": 64,
+    "system": "Windows",
+    "requirements": "requirements-gateway.lock.txt"
+  }
 }

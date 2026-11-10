@@ -1,0 +1,5 @@
+{
+  "mcpServers": {},
+  "skills": {},
+  "middlewares": [{"class": "gateway_demo.guard:LocalPathMiddleware", "apply_to": "lead"}]
+}

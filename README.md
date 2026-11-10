@@ -1,7 +1,9 @@
 # guardrail
 Agent 工具调用安全中间件开发与评测项目。当前实现框架无关的读取路径策略和最小受控文本读取，
 提供 JSONL 审计、有界目录文本搜索、结构化命令纯判定和会话风险告警。
-已有固定版本 DeerFlow/OpenHarness 的受控读取与搜索无模型集成；尚未完成真实模型评测或完整应用部署。
+已有固定版本 DeerFlow/OpenHarness 受控读搜集成，以及限定Windows演示配置下的真实Gateway HTTP装配验证；未进行真实模型评测、远程provider或生产部署验收。
+
+Gateway无模型版本的安装、实际工具/路由清单、17项HTTP验收与限制见 [GATEWAY_NO_MODEL.md](docs/GATEWAY_NO_MODEL.md)。
 
 项目安排见 [PROJECT_PLAN.md](PROJECT_PLAN.md)，实际进度见 [PROGRESS.md](PROGRESS.md)。
 
@@ -21,7 +23,7 @@ POSIX当前仅完成[测试与运行说明准备](docs/POSIX_VALIDATION.md)：�
 
 ## 第一步：独立的读取路径策略（Python 3.9）
 
-`path_policy.py` 只依赖标准库，暂不接入模型或 Agent 框架。
+`path_policy.py` 只依赖标准库，模块本身不依赖模型或 Agent 框架。
 
 ```python
 from dataclasses import asdict
@@ -207,11 +209,12 @@ DeerFlow身份来自注入运行上下文，不接收模型伪造的身份字段
 在项目根目录按顺序运行：
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 scripts/run_tests.py
-.\.venv\Scripts\python.exe -X utf8 scripts/run_link_tests.py
-.\.integration-venv\Scripts\python.exe -X utf8 scripts/run_integration.py
-.\.venv\Scripts\python.exe -X utf8 scripts/run_evaluation.py --partition final
-.\.venv\Scripts\python.exe -X utf8 scripts/make_report.py
+.\.venv\Scripts\python.exe -X utf8 -X faulthandler scripts/run_tests.py --output-dir evaluation/gateway_release
+.\.venv\Scripts\python.exe -X utf8 -X faulthandler scripts/run_link_tests.py --output-dir evaluation/gateway_release
+.\.integration-venv\Scripts\python.exe -X utf8 scripts/run_integration.py --output-dir evaluation/gateway_release
+.\.local\gateway-repro\Scripts\python.exe -X utf8 scripts/run_gateway.py
+.\.venv\Scripts\python.exe -X utf8 -X faulthandler scripts/run_evaluation.py --partition final --output-dir evaluation/gateway_release
+.\.local\gateway-repro\Scripts\python.exe -X utf8 scripts/make_report.py --results-dir evaluation/gateway_release
 ```
 
 开发分区另用 `--partition development`，结果不会覆盖最终分区文件。
@@ -224,9 +227,9 @@ Linux环境确认并建立独立posix_base平台锁后，可用 `--profile posix
 无策略 baseline 是本地合成基线，不是任一框架原生基线。没有模型调用或命令执行费用。
 
 当前架构见 [ARCHITECTURE.md](ARCHITECTURE.md)。examples/model.env.example 只有占位值；
-资源限制与故障验收见 [验收矩阵](docs/ACCEPTANCE_MATRIX.md)，待开发的沙箱接入见 [Gateway路径映射方案](docs/GATEWAY_MAPPING.md)。
+资源限制与故障验收见 [验收矩阵](docs/ACCEPTANCE_MATRIX.md)，已验证与待验证的沙箱接入见 [Gateway路径映射方案](docs/GATEWAY_MAPPING.md)。
 已有可信宿主有界读取接口见 [读取执行器](docs/READ_EXECUTOR.md)；远程provider尚未接入。
 独立 [虚拟POSIX路径判定](docs/VIRTUAL_PATH_POLICY.md) 与 [上下文声明绑定](docs/SANDBOX_BINDING.md) 已用于可选本地provider桥。
-[Windows真实LocalSandbox读搜接入](docs/LOCAL_PROVIDER.md) 已验证有界读取、受控搜索与缓存生命周期；未完成Gateway、远程provider或OS沙箱隔离验收。
+[Windows真实LocalSandbox读搜接入](docs/LOCAL_PROVIDER.md) 已接入限定演示配置的真实Gateway；远程provider和OS沙箱隔离未验收。
 用户已决定真实模型评测保留待办，模型上下文曝光/最终回答泄漏均为未测。
 真实配置放被忽略的 .local 或环境变量；不复制上级历史资料，不自动提交或推送。
