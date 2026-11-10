@@ -208,6 +208,7 @@ tempCodeRunnerFile.py
 # Framework source and isolated integration environment (local only)
 .upstream/
 .integration-venv/
+.posix-venv/
 .local/
 .env.*
 !.env.example

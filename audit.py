@@ -8,7 +8,7 @@ from threading import Lock
 from path_policy import PathInput
 
 
-POLICY_VERSION = "guardrail-search-adapters-v4"
+POLICY_VERSION = "guardrail-local-provider-v6"
 
 
 class JsonlAudit:

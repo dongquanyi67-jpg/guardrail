@@ -44,6 +44,8 @@ def compare(spec, runtime, expected, installed):
 
 def check(profile):
     specs = json.loads((ROOT / "runtime_versions.json").read_text(encoding="utf-8"))
+    if profile not in specs:
+        raise ValueError("Environment profile is not configured/verified: " + profile)
     spec = specs[profile]
     installed = {normalize(d.metadata["Name"]): d.version for d in metadata.distributions() if d.metadata["Name"]}
     runtime = {"python_version": platform.python_version(), "implementation": platform.python_implementation(),
@@ -63,9 +65,13 @@ def require(profile):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--profile", choices=("base", "integration"), required=True)
+    parser.add_argument("--profile", choices=("base", "integration", "posix_base"), required=True)
     args = parser.parse_args()
-    result = check(args.profile)
+    try:
+        result = check(args.profile)
+    except ValueError as exc:
+        print(str(exc))
+        return 2
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["successful"] else 1
 

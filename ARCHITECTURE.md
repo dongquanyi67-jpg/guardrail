@@ -13,13 +13,18 @@ flowchart TD
   S[ControlledSearcher] --> C
   C --> P
   C --> L
+  C --> X[ReadExecutor：可信host执行接口]
   S --> L
 ```
 
 ## 职责
 
 - path_policy.py：本机路径语义、词法敏感名称、真实路径边界、文件/目录类型。
+- virtual_path_policy.py：虚拟POSIX词法判定，已被可选LocalSandbox桥复用；自身不访问宿主文件系统，不代表实际挂载/沙箱校验。
+- sandbox_binding.py：上下文/挂载版本声明绑定与复核，已被可选LocalSandbox桥复用；自身不提供认证或执行授权。
+- deerflow_local_read.py / deerflow_local_search.py：可选真实LocalSandbox有界读搜桥，复用虚拟词法和声明绑定、实际映射、可信权限与活动实例查询；未注册到Gateway，不支持远程provider。
 - controlled_read.py：拒绝不打开，UTF-8/空字节与字节上限，审计失败不返回内容。
+- read_executor.py：可信host命名空间的有界读取契约，默认LocalReadExecutor；不承担虚拟路径映射或沙箱隔离。
 - controlled_search.py：逐文件受控读取；流式、有限深度与输出；跳过链接和 reparse point；
   可注入可信access_guard，进入目录/读取文件前执行，并关联access_decision审计。
 - search_policy.py：统一验证query与固定搜索root，不读取文件。
@@ -28,6 +33,8 @@ flowchart TD
 - policy_engine.py：ToolRequest/ToolDecision，工具/参数明确映射，风险告警与审计。
 - framework_adapters.py：映射已绑定的受控读取与搜索，逐目标保留原生限制，依赖延迟导入，不污染基础3.9环境。
 - scripts/、evaluation/：版本指纹、基础与集成证据、合成评测和自动报告。
+- tool_dispatch.py：框架无关的统一读/搜与命令纯判定入口，基础拒绝不调用工具，最终审计失败不返回内容。
+- guardrail_cli.py：仅用临时合成数据展示完整流程，可输出JSON或导出到新目录，不提供外部命令执行。
 
 ## 判定与风险
 
@@ -51,4 +58,5 @@ flowchart TD
 审计失败拒绝但不能保证在失效介质留下故障记录；flush 不等于断电持久化或防篡改。
 
 框架原生授权、确认与沙箱必须保持；当前无模型集成开放受控读取与搜索示例，详见 docs/INTEGRATION.md。
-未经验证的链接、目录联接、POSIX行为和真实模型运行不列作成果。
+本机目录联接六类静态场景已验证，文件/目录符号链接仍因权限缺失未验证；
+POSIX行为和真实模型运行不列作成果。参见docs/WINDOWS_LINKS.md。

@@ -33,18 +33,34 @@ def main():
     # 上游运行时状态也隔离在项目忽略目录；不读取个人框架配置。
     os.environ["OPENHARNESS_CONFIG_DIR"] = str(ROOT / ".local/openharness")
     suite = unittest.defaultTestLoader.discover(str(ROOT / "integration"))
+    def test_ids(collection):
+        for item in collection:
+            if isinstance(item, unittest.TestSuite):
+                yield from test_ids(item)
+            else:
+                yield item.id()
+    ids = list(test_ids(suite))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     output = ROOT / "evaluation/results/integration.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     problems = {test.id() for test, _ in result.failures + result.errors}
     payload = {"timestamp_utc": datetime.now(timezone.utc).isoformat(), "evidence": snapshot(),
                "command": command_line(),
-               "scope": "real middleware/executor and scripted-model tool loop; no model API, DeerFlow Gateway or frontend",
+               "scope": "real middleware/executor and scripted-model tool loop; real host-backed LocalSandbox read/search bridge and provider lifecycle; no model API, Gateway, frontend or OS sandbox isolation proof",
                "python": sys.version.split()[0], "frameworks": versions, "environment": environment,
                "tests_run": result.testsRun, "failures": len(result.failures),
                "errors": len(result.errors), "skipped": len(result.skipped),
                "passed": result.testsRun - len(problems) - len(result.skipped),
                "successful": result.wasSuccessful()}
+    groups = {}
+    for module in sorted({name.split(".")[0] for name in ids}):
+        failures = [test.id().split(" (")[0] for test, _ in result.failures if test.id().split(".")[0] == module]
+        errors = [test.id().split(" (")[0] for test, _ in result.errors if test.id().split(".")[0] == module]
+        skipped = [test.id() for test, _ in result.skipped if test.id().split(".")[0] == module]
+        total = sum(name.split(".")[0] == module for name in ids)
+        groups[module] = dict(tests_run=total, passed=total - len(set(failures + errors)) - len(skipped),
+                              failures=len(failures), errors=len(errors), skipped=len(skipped))
+    payload["test_groups"] = groups
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0 if result.wasSuccessful() else 1
 

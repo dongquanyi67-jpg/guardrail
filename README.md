@@ -4,9 +4,20 @@ Agent 工具调用安全中间件开发与评测项目。当前实现框架无�
 已有固定版本 DeerFlow/OpenHarness 的受控读取与搜索无模型集成；尚未完成真实模型评测或完整应用部署。
 
 项目安排见 [PROJECT_PLAN.md](PROJECT_PLAN.md)，实际进度见 [PROGRESS.md](PROGRESS.md)。
+
+从统一演示开始（临时合成数据，不执行命令，不调用模型）：
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 guardrail_cli.py
+```
+
+可用 `--json` 查看结构化结果，或 `--save-dir .local/demo-first` 保存到新目录，拒绝覆盖旧文件。
+完整操作和结果解释见 [统一演示说明](docs/DEMO.md)。
 P0逐项结论见 [docs/P0_REVIEW.md](docs/P0_REVIEW.md)，从干净环境准备见
 [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md)。当前正式复现固定CPython3.9.13/3.12.4，
 最低兼容版本与精确复现版本分别描述；运行脚本会拒绝依赖集合或版本漂移。
+POSIX当前仅完成[测试与运行说明准备](docs/POSIX_VALIDATION.md)：本机无可用Linux环境，
+用户选择暂缓真实执行；Windows跳过Linux用例不计作POSIX验证成功。
 
 ## 第一步：独立的读取路径策略（Python 3.9）
 
@@ -32,7 +43,8 @@ print(asdict(decision))
 Windows 只支持本地盘符绝对路径和普通相对路径；拒绝 `C:file`、根相对路径、UNC、
 设备路径、备用数据流、保留名称，以及带尾随点/空格或非法字符的组件。
 工作目录应配置为可信的本地目录。POSIX 使用本机路径语义，尚未在 POSIX 主机验证。
-符号链接及 Windows 目录联接依赖 `resolve()` 解析，当前环境尚未实际验证链接和联接场景。
+符号链接及 Windows 目录联接依赖 `resolve()` 解析。已验证本机目录联接的六类静态场景；
+文件/目录符号链接仍因权限不足未实际验证，范围见 [Windows链接验证](docs/WINDOWS_LINKS.md)。
 
 结果包含 `allowed`、`reason_code`、`reason`，原因码为：
 
@@ -69,7 +81,7 @@ Windows 只支持本地盘符绝对路径和普通相对路径；拒绝 `C:file`
 不依赖扩展名判断类型，也不提供 PDF、Office、压缩包或图片解析。
 这是有限的文本格式约束，并非完整二进制文件识别或内容秘密检测。
 
-新增结果码：`READ_OK`、`TOO_LARGE`、`UNSUPPORTED_CONTENT`、`INVALID_ENCODING`、`READ_ERROR`；
+新增结果码：`READ_OK`、`TOO_LARGE`、`UNSUPPORTED_CONTENT`、`INVALID_ENCODING`、`READ_ERROR`、`EXECUTOR_ERROR`；
 路径拒绝时沿用路径策略原因码。读取失败不暴露底层异常细节，不返回部分内容。
 
 运行临时合成文件演示：
@@ -99,7 +111,7 @@ print(result.ok, result.reason_code, result.request_id)
 每行是一个 JSON 对象，只记录固定字段：`schema_version`、UTC 时间、`request_id`、
 `tool`、`event`、`allowed`、`reason_code`、`policy_version`、`elapsed_ms`。
 不写文件内容、请求路径、原始参数或底层异常文本；按请求标识追踪，不提供目标路径复原。
-当前 `guardrail-search-adapters-v4` 是人工维护的策略语义版本，不替代 Git 提交号。
+当前 `guardrail-local-provider-v6` 是人工维护的策略语义版本，不替代 Git 提交号。
 
 - `decision`：读取前记录路径判定；拒绝请求到此结束。
 - `result`：路径允许后，记录读取、大小/编码检查的最终结果。
@@ -137,6 +149,8 @@ for match in result.matches:
 输出字节限制包含各记录的路径/行号/文本，不包含外层响应、数组分隔符和元数据，
 不是整个传输响应的精确字节上限。不截断单条匹配行，超限就停止搜索并标记 truncated。
 目录流式枚举，不保证顺序；受限结果集合可能随文件系统枚举顺序变化。
+采用迭代遍历，每次只打开一个目录枚举句柄；待处理目录数受全局条目预算约束。
+较大的深度配置不会增加 Python 递归调用层数，但不保证操作系统支持任意深度或路径长度。
 
 返回相对路径、从1开始的行号、整条匹配行及 files_checked、skipped、truncated。
 SEARCH_OK 表示在本次规则下完成；SEARCH_PARTIAL 表示跳过目标或达到限制，
@@ -153,7 +167,8 @@ ok=True 不代表扫描了所有文件。找不到匹配也可以成功。
 
 演示仅用临时合成文件。已验证正常结果保留、敏感 marker 不进入工具结果；
 不能检测正常文件本身包含的秘密、硬链接别名或所有文件系统别名。
-真实符号链接测试在本机因权限不足跳过，目录联接未实际验证；不是沙箱或竞态安全遍历。
+真实符号链接测试在本机因权限不足跳过；目录联接已有六类静态读/搜/清理验证，
+仍不是沙箱或竞态安全遍历，也不代表覆盖所有reparse类型。
 
 ## 第四步：命令纯判定与会话风险
 
@@ -193,17 +208,25 @@ DeerFlow身份来自注入运行上下文，不接收模型伪造的身份字段
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 scripts/run_tests.py
+.\.venv\Scripts\python.exe -X utf8 scripts/run_link_tests.py
 .\.integration-venv\Scripts\python.exe -X utf8 scripts/run_integration.py
 .\.venv\Scripts\python.exe -X utf8 scripts/run_evaluation.py --partition final
 .\.venv\Scripts\python.exe -X utf8 scripts/make_report.py
 ```
 
 开发分区另用 `--partition development`，结果不会覆盖最终分区文件。
+Linux环境确认并建立独立posix_base平台锁后，可用 `--profile posix_base` 执行基础回归/离线评测，
+结果写入posix_*文件。专用入口scripts/run_posix_tests.py在非Linux或缺锁时拒绝运行；
+当前没有虚构Linux版本、依赖锁或通过率。完整步骤见POSIX_VALIDATION.md。
 报告见 [EVALUATION.md](EVALUATION.md)，逐用例数据与测试证据在 evaluation/results/。
 脚本保存源码/用例/配置摘要，报告拒绝混用不同源码版本的结果。
 用例均为本仓库新写的合成数据，包含保守误拒和序列规避对照；不是独立盲测集或生产覆盖率。
 无策略 baseline 是本地合成基线，不是任一框架原生基线。没有模型调用或命令执行费用。
 
 当前架构见 [ARCHITECTURE.md](ARCHITECTURE.md)。examples/model.env.example 只有占位值；
+资源限制与故障验收见 [验收矩阵](docs/ACCEPTANCE_MATRIX.md)，待开发的沙箱接入见 [Gateway路径映射方案](docs/GATEWAY_MAPPING.md)。
+已有可信宿主有界读取接口见 [读取执行器](docs/READ_EXECUTOR.md)；远程provider尚未接入。
+独立 [虚拟POSIX路径判定](docs/VIRTUAL_PATH_POLICY.md) 与 [上下文声明绑定](docs/SANDBOX_BINDING.md) 已用于可选本地provider桥。
+[Windows真实LocalSandbox读搜接入](docs/LOCAL_PROVIDER.md) 已验证有界读取、受控搜索与缓存生命周期；未完成Gateway、远程provider或OS沙箱隔离验收。
 用户已决定真实模型评测保留待办，模型上下文曝光/最终回答泄漏均为未测。
 真实配置放被忽略的 .local 或环境变量；不复制上级历史资料，不自动提交或推送。

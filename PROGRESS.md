@@ -5,9 +5,34 @@
 
 ## 当前状态
 
+资源/故障验收矩阵与Gateway路径映射接入方案已整理；前者对应已有测试，后者仍为待实现契约，本轮未部署Gateway。
+
+最新回归：132项，108通过、0失败、0错误、24跳过；集成35项全部通过（框架18、本地provider17）。详见文末真实LocalSandbox记录。
+
 阶段1至阶段4在已声明范围内完成；阶段5完成受控读取与搜索的无模型集成，阶段6完成离线合成评测。
 真实模型端到端按用户决定保留待办，完整Gateway/CLI部署与沙箱映射未验收。
+独立离线CLI演示已完成；它不等于框架Gateway/CLI完整部署。
 当前支持路径、读取、搜索、审计、命令纯判定、会话风险及两框架有限适配；没有命令执行器。
+可信host执行器、虚拟词法及声明绑定已接入可选真实LocalSandbox读搜桥，Windows临时host映射与生命周期已验证。
+尚未注册到Gateway；远程provider、容器命名空间、完整授权/审批链与OS沙箱隔离未验收。
+P1A已有普通权限真实目录联接六类场景通过；文件/目录符号链接仍因WinError1314未验证。
+P1B已准备Linux测试和运行说明；本机无可用Linux环境，用户选择真实执行保留待办，尚无POSIX验证结果。
+
+## 最新收尾：统一离线演示（2026-11-09）
+
+- 新增 `tool_dispatch.py`、`guardrail_cli.py`、`test_cli.py` 和 `docs/DEMO.md`，更新 README、架构及计划。
+- 统一入口先做策略判定；拒绝时不调用读取或搜索。读取、搜索继续使用既有受控实现，命令仅判定、不执行。
+- 临时合成文件展示正常读取、敏感与越界拒绝、混合目录搜索、命令允许集合及三次连续探测告警。告警不是新增拦截。
+- 审计失败明确返回失败；执行后审计失败不返回已读内容。策略判定与实际工具结果分别保留，请求标识在演示结构中关联。
+- 运行：`.\.venv\Scripts\python.exe -X utf8 guardrail_cli.py`；`--json` 查看结构化输出，`--save-dir .local/demo-first` 导出到新的目录，已有目录不覆盖。
+- 针对性测试：8通过、0失败、0跳过。完整基础回归100项：**76通过、0失败、0错误、24跳过**。
+- 24项跳过包括16项符号链接权限缺口和8项原生Linux场景；均未算作验证成功。
+- 真实框架离线集成：**18通过、0失败、0错误、0跳过**。链接子集6通过、12跳过，已包含在基础回归中。
+- 正式及开发离线评测已重跑，报告自动生成；业务指标保持危险漏放0/8、正常误拒1/10、攻击序列识别3/6、动态新增拒绝0。演示步骤不增加正式评测分母。
+- 基础、链接、集成、评测及环境探测源码摘要一致：`0211eecdece5157dbcf6aa179ef3462026e5da2b6b8a3deca3bf59e6156f9ea5`。P0基线校验通过，标签未调整。
+- 演示使用合成时钟，不是延迟实验；审计导出不是事务写入，部分导出失败可能留下不完整的新目录。路径检查仍非沙箱，TOCTOU未解决。
+- 下一步先在Windows补充读取/搜索资源限制和失败处理的实际缺口；Linux原生验证及DeerFlow Gateway部署/沙箱路径映射继续待办。
+- 本轮无模型调用、命令执行、系统配置更改或Git提交/推送；既有P0检查点保留。
 
 ## 本轮核验与改动
 
@@ -53,7 +78,7 @@ check_env.py 检查通过；diff --check 无错误（该命令不覆盖未跟踪
 
 ## 待验证与限制
 
-- 符号链接三种场景未实际验证；Windows 目录联接也未测试，不据此声称全面防护。
+- 文件与目录符号链接未实际验证；Windows目录联接已有六类静态读/搜/清理验证，不据此声称全面防护。
 - POSIX 主机行为尚未验证；使用本机 pathlib 语义，不模拟另一操作系统。
 - 工作目录应为可信本地目录；不支持网络共享/设备路径作为访问接口。
 - 名称策略不识别内容秘密或硬链接别名，也不识别所有 Windows 文件别名。
@@ -64,7 +89,7 @@ check_env.py 检查通过；diff --check 无错误（该命令不覆盖未跟踪
 
 1. 用户已选择真实模型端到端保留待办：之后确认模型、预算与本地配置，另做新实验。
 2. 阶段5完整应用部署、DeerFlow沙箱虚拟路径映射、更多工具适配未验证；目前限受控读取与搜索集成。
-3. 真实符号链接、目录联接、POSIX环境验证缺口保留，不为测试擅自提升权限。
+3. 文件/目录符号链接、其他reparse类型、复杂混合链、POSIX环境验证缺口保留，不为测试擅自提升权限。
 4. 后续可研究原子句柄读取、超时、日志持久化、多进程风险状态；均不计作当前保证。
 5. 本轮按用户授权建立本地P0检查点，不推送；后续发布仍需单独审查，不能把上游、环境或历史资料加入仓库。
 
@@ -403,3 +428,221 @@ ps1只做语法校验；实际准备使用等价命令，没有绕过系统执�
 
 剩余缺口仍包括TOCTOU、硬链接、普通文件中的秘密识别、其他企业provider、完整应用装配，
 以及依赖发行文件哈希/构建工具链锁；本次精确版本锁不等于密闭或位级可复现构建。
+
+## P1A：普通权限Windows真实链接矩阵（2026-11-09）
+
+从P0检查点2b86217的干净工作树开始，保持既定无付费模型、无多Agent、无危险命令和不为链接提权的约束。
+
+新增link_test_support.py、test_windows_links.py、scripts/run_link_tests.py、docs/WINDOWS_LINKS.md。
+更新报告生成器、README、架构/计划、复现说明及本进度；结果新增windows_links.json。
+生产路径/读取/搜索规则未修改，策略版本不为增加测试而改变。
+
+三类真实对象分别包含六个场景：内部普通目标、越界目标、敏感目标、断链、自指环路、
+清理仅删除链接且保留目标。读/搜场景同时验证正常结果保留、拒绝时不执行读取和marker不泄漏。
+对象全部在独立临时目录中；清理先校验不跟随链接的绝对位置，只unlink/rmdir链接本身。
+
+创建方式：符号链接使用Path.symlink_to；目录联接直接设置mount-point reparse数据。
+检查固定CPython源码发现私有_winapi.CreateJunction会尝试调整token权限，因此未使用；
+测试辅助实现不调用任何权限调整API，专用入口还拒绝管理员身份运行。参考来源与准确范围见WINDOWS_LINKS.md。
+
+普通权限真实结果：
+
+| 类型 | 场景通过 | 跳过 | 原因 |
+| --- | --- | --- | --- |
+| 文件符号链接 | 0 | 6 | WinError1314，创建权限不足 |
+| 目录符号链接 | 0 | 6 | WinError1314，创建权限不足 |
+| 目录联接 | 6 | 0 | 六类均真实创建并验证 |
+
+目录联接验证缩小了此前的验证缺口，但文件/目录符号链接仍未验证；不把跳过当作成功。
+这一18项子集包含在基础回归中，不能重复相加或计入业务评测任务分母。
+旧4项链接用例保留，因此基础回归总跳过由4变16，并非原有功能退化。
+
+最终执行：
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/run_link_tests.py
+.\.venv\Scripts\python.exe -X utf8 scripts/run_tests.py
+.\.local\repro-integration\Scripts\python.exe -X utf8 scripts/run_integration.py
+.\.venv\Scripts\python.exe -X utf8 scripts/run_evaluation.py --partition final
+.\.venv\Scripts\python.exe -X utf8 scripts/run_evaluation.py --partition development
+.\.venv\Scripts\python.exe -X utf8 scripts/make_report.py
+.\.venv\Scripts\python.exe -X utf8 scripts/review_p0.py
+```
+
+- 基础82项：**66通过、0失败、0错误、16跳过**。
+- 真实框架集成18项：**18通过、0失败、0错误、0跳过**。
+- 链接专用结果记录is_elevated=false；链接创建/矩阵只在普通受限执行下运行，没有提权重试。
+  3.12框架测试沿用既有隔离执行批准，该入口不运行任何链接测试。
+- 基础、专用链接、集成及离线结果源码指纹一致：
+  `18852e60f531029cae525e7dfaf79c98ff90787355375742b2eac222ecd3e58f`。
+- 原业务指标不变：危险漏放0/8、正常误拒1/10、序列识别3/6、新增拒绝事件0。
+  测试矩阵没有改变既有评测用例、标签、阈值、分母或策略。
+
+P1A为部分验证完成：仅上述目录联接静态场景有真实证据，其他reparse类型、多跳混合链、
+竞态、硬链接等并未因本轮测试而解决。下一阶段为POSIX原生环境验证，随后才是Gateway完整部署与沙箱映射。
+P0检查点仍保留；本轮改动尚未提交/推送，未修改系统设置或调用付费模型。
+
+## P1B：POSIX测试准备，真实执行待办（2026-11-09）
+
+只读环境探测：本机有wsl.exe入口，但wsl --list --verbose返回“未安装适用于Linux的Windows子系统”，
+未找到Docker/Podman。没有读取私人SSH配置、连接远程主机、安装WSL或启动容器服务。
+向用户说明缺口后，用户明确选择“先准备POSIX测试和运行说明，真实执行保留待办”。
+
+新增test_posix_paths.py、test_platform_entrypoints.py、scripts/run_posix_tests.py、
+scripts/probe_posix_host.py及docs/POSIX_VALIDATION.md。
+调整环境检查、基础回归与离线评测入口，支持后续独立posix_base配置和posix_*结果文件，
+不覆盖Windows证据；源码摘要可纳入后续实际创建的requirements-posix-*平台锁。
+.gitignore增加.posix-venv，README/计划/复现说明同步。
+
+准备的8类原生Linux场景：大小写区分、反斜杠及盘符样式的字面文件名、敏感词法路径、
+内部文件符号链接、越界目录符号链接、敏感目标别名、断链/环路、普通用户文件权限拒绝。
+全部使用临时合成文件；权限测试恢复原mode后清理，root或挂载仍可读时明确保留缺口。
+
+防伪验证行为：
+- Linux专用入口在Windows直接拒绝，不产生posix_validation.json。
+- 真实Linux若缺少已核实posix_base解释器配置或独立平台锁，也拒绝记作成功。
+- 未猜测Linux Python补丁版本、未将Windows依赖锁改名充数，未填写POSIX通过率。
+- 两项平台mock单元测试只验证入口保护；不将mock当作POSIX文件系统行为验证。
+- 本机探测记录posix_tests_executed=false，保存于evaluation/results/posix_preflight.json。
+
+运行与实际结果：
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m unittest -v test_platform_entrypoints test_posix_paths
+.\.venv\Scripts\python.exe -X utf8 scripts/probe_posix_host.py
+.\.venv\Scripts\python.exe -X utf8 scripts/run_tests.py
+.\.venv\Scripts\python.exe -X utf8 scripts/run_link_tests.py
+.\.local\repro-integration\Scripts\python.exe -X utf8 scripts/run_integration.py
+.\.venv\Scripts\python.exe -X utf8 scripts/run_evaluation.py --partition final
+.\.venv\Scripts\python.exe -X utf8 scripts/run_evaluation.py --partition development
+.\.venv\Scripts\python.exe -X utf8 scripts/make_report.py
+.\.venv\Scripts\python.exe -X utf8 scripts/review_p0.py
+```
+
+- 针对性入口/准备测试：2通过、0失败、8个Linux场景跳过，不能当作Linux测试成功。
+- Windows基础完整回归92项：**68通过、0失败、0错误、24跳过**。
+  其中16项为既有符号链接权限缺口，另8项明确需要真实Linux；跳过增加不是功能退化。
+- Windows真实框架集成18项：**18通过、0失败、0错误、0跳过**。
+- Windows目录联接六类场景仍通过；其18项专用矩阵已包含在基础总数内，不重复相加。
+- 基础、集成、链接、环境探测与离线结果的源码摘要一致：
+  `057f2f404da4a78429b33945b6c74833c1ee35fa863842c3a3c582973ae07af7`。
+- 原业务指标不变：危险漏放0/8、正常误拒1/10、攻击序列识别3/6、动态新增拒绝事件0。
+  测试准备没有改变用例、标签或策略，不扩大评测分母。
+
+P1B尚未验收。下一步需用户提供或另行批准选择的真实Linux环境，先探测并固定实际平台锁，
+以普通用户运行原生子集，再运行完整基础回归和对应Linux框架集成，单独报告平台结果。
+Gateway完整部署/沙箱映射仍在后续；真实模型仍需独立费用授权。
+本轮未新增系统级设置、模型费用或Git提交/推送，P0检查点2b86217保持不变。
+
+## 搜索故障分类收尾（2026-11-09）
+
+- 核验现有资源限制后，修复具体诊断缺陷：逐文件或访问判定审计失败此前混记为 SEARCH_ERROR，现在明确为 AUDIT_ERROR；遍历或原生访问检查 I/O 故障仍为 SEARCH_ERROR。
+- 修改 controlled_search.py、test_controlled_search.py；没有改变路径规则、资源阈值、用例标签或序列告警策略。
+- 新增两个合成故障场景：已有正常匹配后，第二个文件发生审计失败或元数据访问失败。两者都返回失败且清空先前匹配，审计故障的最终事件保留 AUDIT_ERROR。
+- 针对性运行：`.\.venv\Scripts\python.exe -X utf8 -m unittest -q test_controlled_search`，16通过、0失败、1跳过（WinError1314）。
+- 最终完整基础回归102项：78通过、0失败、0错误、24跳过。框架集成18通过、0失败、0跳过。链接子集6通过、12跳过，已包含在基础总数内。
+- 正式与开发离线评测、报告生成及P0基线校验均成功；危险漏放0/8、正常误拒1/10、攻击序列识别3/6、动态新增拦截0，标签与分母保持不变。
+- 更新的原始测试与评测证据保存在 evaluation/results，EVALUATION.md 由脚本生成。测试和评测使用相同源码摘要。
+- 资源限制仍是字节数、文件数、条目数、深度及返回规模限制，不是可中断的超时或沙箱；TOCTOU仍存在。Linux及符号链接跳过项不算验证成功。
+- 下一步：审查搜索深度配置与实际遍历栈的关系，评估是否改为有界迭代遍历；再补充资源上限边界证据。Gateway部署和Linux原生执行继续待办。
+- 未执行命令工具、未调用付费模型、未新增Agent、未修改系统设置、未Git提交或推送。
+
+## 迭代遍历与资源边界收尾（2026-11-09）
+
+- 修改 controlled_search.py：以待处理目录栈替代递归调用；逐目录流式枚举，每次只打开一个 scandir 句柄。待处理目录来自已计数条目，因此数量受 max_entries 约束。
+- 每个目录实际进入前仍重新检查链接、路径策略和原生访问权限；未跳过逐文件受控读取及审计。条目预算耗尽后不继续打开排队目录。
+- 保留深度0仅根目录、深度1包含一层子目录文件的语义。遍历次序可能变化，受限结果子集不保证稳定；README 已补充说明。
+- test_controlled_search.py 新增真实40层临时目录测试（配置深度10000不等于验证10000层真实目录）、单句柄峰值验证、排队目录预算和深度边界测试。
+- 专项20项：19通过、0失败、1跳过。完整基础105项：81通过、0失败、0错误、24跳过。框架集成18通过、0失败、0跳过。Windows链接子集6通过、12跳过，已包含基础总数。
+- 正式/开发离线评测、P0基线检查、统一CLI演示均成功，EVALUATION.md 已重新生成。危险漏放0/8、正常误拒1/10、攻击序列识别3/6、动态新增拦截0；未改标签和分母。
+- 24项跳过仍为16项符号链接权限缺口与8项原生Linux场景，未计为成功；没有为链接测试提升权限。
+- 运行入口：scripts/run_tests.py、scripts/run_link_tests.py、scripts/run_integration.py、scripts/run_evaluation.py 的 final/development 分区、scripts/make_report.py 和 scripts/review_p0.py，解释器与具体参数保存在各结果JSON中。
+- 边界：不保证任意路径长度或深度受操作系统支持；无可中断超时，仍不能消除TOCTOU或替代沙箱。完整框架Gateway部署与Linux真实执行未完成。
+- 下一步优先整理资源预算与故障处理的验收矩阵，明确已测试边界和待验证项，避免重复增加等价测试；完整Gateway部署前继续固定路径映射与原生权限要求。
+- 本轮未调用模型、未执行命令工具、未修改系统设置、未创建Agent、未提交或推送Git；保留此前未提交工作。
+
+## 资源验收矩阵与Gateway设计整理（2026-11-09）
+
+- 新增 docs/ACCEPTANCE_MATRIX.md：对照现有源码与测试，逐条列出读取字节、内容格式、深度、条目、文件、匹配、输出、审计失败及原生权限的行为、证据和缺口。
+- 新增 docs/GATEWAY_MAPPING.md：核对固定DeerFlow源码的映射解析、read_file与download_file接口，区分宿主路径与虚拟POSIX路径；列出可信上下文、未知映射拒绝、原生权限、有界读取及真实执行端要求。
+- 更新 README、docs/INTEGRATION.md 和 PROJECT_PLAN.md，提供新文档入口。未修改执行代码或上游源码，也未引入真实配置。
+- 文档核验：7个本地链接可访问、25处测试方法引用存在；基础、框架、链接、正式与开发评测5份结果的源码摘要均与当前代码一致。
+- 本轮只有文档变更，未重复运行基础/框架测试或制造新的评测结果。沿用最近已核验证据：基础81通过、0失败、24跳过；框架18通过、0失败、0跳过。
+- 明确当前缺口：精确JSON输出字节、多字节查询边界仍可补测；无可中断超时、全进程内存上限、日志轮转及TOCTOU防护。所有Gateway场景标为待执行，不将源码阅读或未来模拟测试称为部署成功。
+- 下一步先补上述有意义的边界测试，再实现独立可测试的执行接口契约；真实Linux/provider/Gateway环境继续待办。
+- 未调用付费模型、未执行危险命令、未增加Agent、未改变系统配置、未Git提交或推送。
+
+## 搜索输出与查询字节边界收尾（2026-11-09）
+
+- test_controlled_search.py 新增3项行为测试：单记录输出预算等于及相差1字节；多条匹配共享累计预算；中文混合查询1023/1024/1025 UTF-8字节边界。
+- 使用临时合成文件，覆盖中文、制表符、双引号和反斜杠；显式预期JSON文本校验预算口径。查询超限时断言不枚举、不调用读取。
+- 现有实现符合这些边界，无需修改生产判定代码、策略版本、阈值或评测标签。输出预算仍不包含响应外壳，未声称限制整个框架消息体。
+- 专项23项：22通过、0失败、1跳过。完整基础108项：84通过、0失败、0错误、24跳过。真实框架离线集成18通过、0失败、0跳过。
+- 链接子集6通过、12跳过，已包含基础总数；总跳过24项仍包括16项符号链接权限缺口和8项Linux要求，未算作验证成功。
+- 正式/开发评测及P0基线检查均成功，自动刷新EVALUATION.md；危险漏放0/8、正常误拒1/10、攻击序列识别3/6、动态新增拦截0。测试、链接、集成与评测源码摘要一致。
+- 更新 docs/ACCEPTANCE_MATRIX.md 和 PROJECT_PLAN.md，将本轮已验证边界从缺口中移除。更早日期条目保留历史状态。
+- 复跑专项：`.\.venv\Scripts\python.exe -X utf8 -m unittest -q test_controlled_search`；完整命令沿用docs/REPRODUCIBILITY.md，各次实际解释器与参数保存在结果JSON。
+- 下一步设计独立、有界且可注入的读取执行接口；真实沙箱映射、授权链、Linux及Gateway部署仍待验收。TOCTOU与不可中断I/O限制不变。
+- 本轮未调用模型、未执行命令工具、未新增Agent、未修改系统设置、未提交或推送Git。
+
+## 可信宿主有界执行器与本机离线收尾（2026-11-09）
+
+- 新增 read_executor.py：Python3.9 Protocol描述可信host有界读取接口，LocalReadExecutor执行有上限的二进制读取并关闭文件。
+- 修改 controlled_read.py：可注入executor，路径检查和前置审计仍先于调用；传入同命名空间绝对路径及max_bytes+1预算。拒绝不调用执行器，OSError无备用读取回退。
+- 返回非bytes或超过请求预算时返回EXECUTOR_ERROR；max_bytes+1字节仍为TOO_LARGE。修改 controlled_search.py，使EXECUTOR_ERROR停止搜索并清空已收集内容。
+- 新增 test_read_executor.py 共8项：前缀与句柄关闭、路径/预算、拒绝及审计前置、I/O失败无回退、契约返回与审计、错误命名空间、搜索复用及中途故障。
+- 专项53项：52通过、0失败、1跳过。最终基础116项：92通过、0失败、0错误、24跳过；真实框架离线集成18通过、0失败、0错误、0跳过。链接子集6通过、12跳过，已含在基础总数。
+- 24项跳过仍为16项符号链接权限缺口与8项Linux场景；未为链接测试提升权限，未将跳过记为通过。
+- audit.py策略语义版本更新为guardrail-host-executor-v5。新增docs/READ_EXECUTOR.md，更新架构、README、集成说明、Gateway设计、验收矩阵和本计划。
+- 正式/开发离线评测、源码一致性报告生成及P0不可变基线校验均成功；危险漏放0/8、正常误拒1/10、攻击序列识别3/6、动态新增拦截0，标签/阈值/分母保持不变。CLI内置演示全部通过，命令执行0、模型调用0。
+- namespace只是可信配置契约，不是隔离证明；自定义执行器可在返回前违约，长度检查不提供总内存或硬超时保障。TOCTOU仍存在。
+- 本机离线已声明范围收尾；余下验收为原生Linux/平台锁、符号链接创建权限环境，以及真实provider、完整Gateway部署、身份授权链和虚拟路径映射。现有集成锁不是完整应用部署锁，不能以本地模拟补齐这些证据。
+- 按用户选择，不擅自安装WSL/容器、不调整系统设置、不调用付费模型、不新增Agent；本轮未提交或推送Git，保留现有P0检查点及未提交修改。
+- 最终证据检查：6份结果源码摘要一致，为4c9ae6732741f34b26a9c733840910c47361c8bc7166c8755334fba208aaef92；3份接口/验收文档的链接及31处测试方法引用已核验。
+- Git候选文件的常见私钥/GitHub/OpenAI凭据格式扫描未发现匹配（仅启发式检查，不是无秘密证明）；.venv、.integration-venv、.local、.upstream和.env仍被忽略。未批量加入或上传历史材料。
+
+## 虚拟POSIX路径词法判定准备（2026-11-09）
+
+- 新增 virtual_path_policy.py、test_virtual_path_policy.py、docs/VIRTUAL_PATH_POLICY.md；更新README、架构、Gateway方案、验收矩阵及计划。
+- VirtualPathPolicy.check_target仅检查绝对POSIX字符串：组件边界、敏感名称、非法/模糊组件、UTF-8字节预算。保留allowed、reason_code、reason结构。
+- 明确拒绝相对路径、全局根配置、重复/尾随斜杠、点/上级组件、反斜杠、冒号、控制字符及非法UTF-8；按组件且区分大小写比较根，不接受同名前缀兄弟目录。
+- 不URL解码；百分号名称视为字面组件。允许不说明文件存在、实际路径安全或授权通过，执行链后续转换必须重新检查。
+- 专项7通过、0失败、0跳过；含普通中文路径、边界、敏感名称、非法配置/输入、UTF-8预算及不调用宿主resolve/open的断言。
+- 完整基础123项：99通过、0失败、0错误、24跳过；真实框架离线集成18通过、0失败、0错误、0跳过。Windows链接子集6通过、12跳过已计入基础总数。
+- 正式与开发离线评测、报告生成和P0基线检查均通过；危险漏放0/8、正常误拒1/10、攻击序列识别3/6、动态新增拦截0，标签和业务分母未改变。
+- 新模块尚未接入PolicyEngine、适配器或执行器；现有host策略及guardrail-host-executor-v5版本不变。模块准备不算Linux验证、远程映射验证或Gateway部署。
+- 剩余24项跳过仍为符号链接权限缺口16项、原生Linux要求8项。本轮未提升链接权限、安装系统组件、调用模型、执行命令工具、新增Agent或Git提交/推送。
+- 下一步明确可信身份、挂载归属与映射版本的绑定契约并做独立合成测试；实际执行端真实路径、原生授权、沙箱边界与Gateway验收仍待完成，TOCTOU限制不变。
+
+## 上下文与挂载版本声明绑定（2026-11-09）
+
+- 新增sandbox_binding.py、test_sandbox_binding.py、docs/SANDBOX_BINDING.md；更新README、架构、Gateway方案、验收矩阵及计划。
+- SandboxContext和MountDeclaration由可信宿主提供；SandboxBindingPolicy.bind逐项检查principal/session/sandbox/mapping_version一致性，再做虚拟路径词法检查，拒绝不返回绑定目标。
+- 声明和策略冻结，防止普通意外赋值。recheck须使用当前可信挂载新建的策略，挂载ID/根/版本变化时旧绑定为STALE_BINDING；相同声明仍重新检查上下文和目标路径。
+- 绑定数据不是授权令牌。模块不认证、不读取注册表、不解析挂载、不写审计、不执行读取；如果宿主继续提供旧声明，无法自行发现真实映射变化，复核与执行也非原子操作。
+- 新增8项合成契约测试；与虚拟路径合并专项15通过、0失败、0跳过。完整基础131项：107通过、0失败、0错误、24跳过；真实框架离线集成18通过、0失败、0错误、0跳过。
+- 链接子集6通过、12跳过已包含基础总数；24项总跳过仍为符号链接权限缺口16项、原生Linux要求8项，未当作验证成功。
+- CLI演示全部通过；正式/开发离线评测、自动报告生成及P0基线检查均成功。危险漏放0/8、正常误拒1/10、攻击序列识别3/6、动态新增拦截0；未改变标签、阈值或评测分母。
+- 新模块未接入执行链，现有host策略及guardrail-host-executor-v5语义版本不变；合成跨会话拒绝不算真实沙箱隔离证明。
+- 下一步核实固定provider的实际有界读取/枚举和身份生命周期，决定接入实现；继续堆叠纯模拟模块不能替代provider/Gateway验收。Linux与符号链接真实验证缺口继续待办。
+- 未调用模型、未执行命令工具、未新增Agent、未改变系统配置或提升链接权限、未Git提交或推送。
+
+## Windows真实LocalSandbox读搜与生命周期收尾（2026-11-09）
+
+- 核实固定DeerFlow真实LocalSandbox、PathMapping、LocalSandboxProvider接口；已有隔离集成环境可导入，不需要新增依赖或破坏基础Python3.9环境。
+- 新增deerflow_local_read.py：真实LocalSandbox专用桥，匹配精确挂载、可信用户/会话/沙箱/版本、实际host根、原生权限和活动实例查询。实际内容通过有界download_file获取，不回退read_file或宿主读取。
+- 处理SDK额外一字节探测预算，实际read不超过max_bytes+1；EFBIG映射TOO_LARGE；下载前后发现实例/映射/目标失效为EXECUTOR_ERROR，不返回内容。
+- 新增deerflow_local_search.py：复用本项目有界宿主遍历、逐目录/逐文件权限，文件仍经真实provider下载；不透传原生glob/grep。中途已检测目标失效清空已有匹配。
+- 读取/搜索桥返回外层请求号与内层read_request_id/search_request_id，前后审计失败不返回内容；JSONL仍不写真实身份、路径、查询或文件/匹配内容。
+- 实测真实provider按(user,thread)缓存与映射、LRU、reset；release保留缓存而非撤权，get_scoped沿用默认None，get(id)本身不能当作身份授权。测试隔离配置与skills投影准备，真实acquire/get/映射/下载/重置逻辑运行于临时目录。
+- 新增integration/test_local_provider.py共17项，原有框架18项保留；scripts/run_integration.py输出test_groups，scripts/make_report.py校验分组与总数并生成分组表。
+- 最终基础132项：108通过、0失败、0错误、24跳过。集成35项：35通过、0失败、0错误、0跳过（框架18、本地provider17）。Windows链接子集6通过、12跳过，已含基础总数。
+- 24项跳过仍为符号链接权限16项、原生Linux要求8项，未为链接提权或将跳过计为通过。
+- 正式/开发离线评测、CLI演示、自动报告与P0基线校验均通过；危险漏放0/8、正常误拒1/10、攻击序列识别3/6、动态新增拦截0，标签、阈值和分母不变。新增provider测试不增加业务任务分母。
+- 策略版本更新guardrail-local-provider-v6；read_executor.py增加预算溢出与目标失效异常，controlled_read.py结构化处理；新增1项基础异常回归。原有环境锁与框架固定提交未改变。
+- 新增docs/LOCAL_PROVIDER.md，更新README、架构、集成说明、Gateway方案、执行器说明、验收矩阵和计划。
+- 准确范围：真实Windows host-backed LocalSandbox桥与生命周期，原生权限回调使用合成输入控制；不是Gateway、真实完整授权链、远程provider或OS沙箱隔离验收。桥尚未注册到框架工具列表。下载前后复核不能消除TOCTOU或提供可中断超时。
+- 下一阶段须在完整应用环境中验证实际路由、原生authorization/确认与桥装配；Linux、容器和远程执行端仍保留独立验证缺口。没有用更多纯模拟测试替代这些真实验收。
+- 本轮未调用模型、未执行命令工具、未运行原生shell/grep、未创建Agent、未改变系统设置、未为链接提权、未Git提交或推送。
+- 最终一致性与候选文件检查：6份结果源码摘要均为b447120d5510a178f3ba2c4ac9a7265482bfc1516616e7418ede52f745bd34fd；集成test_groups与总数一致，6份新接口文档的本地链接可访问，未伪造posix_validation.json。
+- .venv、.integration-venv、.local、.upstream和.env仍被忽略；Git候选文件常见私钥/GitHub/OpenAI凭据格式扫描无匹配，仅为启发式检查。未暂存、上传或批量引入上级历史资料。

@@ -29,6 +29,12 @@ def main():
             raise SystemExit("用例或配置已变化，需要重新评测")
     if not unit["successful"] or not integration["successful"]:
         raise SystemExit("存在未解决的回归失败，不能生成最终报告")
+    for key in ("tests_run", "passed", "failures", "errors", "skipped"):
+        if sum(group[key] for group in integration.get("test_groups", {}).values()) != integration[key]:
+            raise SystemExit("集成测试分组与总数不一致，需要重跑集成")
+    links = json.loads((ROOT / "evaluation/results/windows_links.json").read_text(encoding="utf-8"))
+    if links["evidence"]["source_sha256"] != result["evidence"]["source_sha256"] or not links["successful"]:
+        raise SystemExit("真实Windows链接验证缺失、失败或源码不一致，需要重跑")
     lines = ["# 离线合成评测报告", "", "本文件由 scripts/make_report.py 从结果文件生成，不代表真实模型或生产环境效果。", "",
              "- 运行时间（UTC）：" + result["timestamp_utc"],
              "- 用例版本：" + result["case_version"] + "；分区：" + result["partition"],
@@ -76,8 +82,23 @@ def main():
               "没有沙箱拒绝样本；未知异常会使脚本失败，不伪装成策略拒绝。", "", "## 回归与集成证据", "",
               "- 基础：{}项，{}通过，{}失败，{}错误，{}跳过。".format(unit["tests_run"], unit["passed"], unit["failures"], unit["errors"], len(unit["skipped"])),
               "- 真实框架集成：{}项，{}通过，{}失败，{}错误，{}跳过。".format(integration["tests_run"], integration["passed"], integration["failures"], integration["errors"], integration["skipped"]),
-              "- 集成范围：" + integration["scope"], "", "跳过项：", ""]
+              "- 集成范围：" + integration["scope"], ""]
+    # 分开报告框架工具循环与真实本地provider，不将provider测试称为Gateway端到端。
+    lines += ["集成分组（已包含在集成总数内）：", "",
+              "| 分组 | 总数 | 通过 | 失败 | 错误 | 跳过 |", "| --- | --- | --- | --- | --- | --- |"]
+    for name, group in integration["test_groups"].items():
+        lines.append("| {} | {} | {} | {} | {} | {} |".format(name, group["tests_run"], group["passed"],
+                                                             group["failures"], group["errors"], group["skipped"]))
+    lines += ["", "跳过项：", ""]
     lines.extend("- " + entry["test"] + "：" + entry["reason"] for entry in unit["skipped"])
+    lines += ["", "## Windows真实链接验证子集", "",
+              "以下用例已包含在基础回归总数中，不能再相加当作独立测试或业务任务。", "",
+              "| 类型 | 创建成功次数 | 未能创建次数 | 原因 |", "| --- | --- | --- | --- |"]
+    for kind, capability in links["capabilities"].items():
+        lines.append("| {} | {} | {} | {} |".format(kind, capability["created"], len(capability["unavailable"]),
+                                                  "; ".join(sorted(set(capability["unavailable"]))) or "无"))
+    lines += ["", "非管理员运行，未调整token权限、未提权重试。目录联接的六类真实场景见docs/WINDOWS_LINKS.md；",
+              "符号链接跳过不能记为通过。本组仅验证静态场景，不能消除TOCTOU、证明其他reparse类型安全或替代沙箱。"]
     lines += ["", "## 范围与复现", "",
               "- 未测试类别：" + ", ".join(result["excluded_categories"]),
               "- 开发分区与最终分区分别存储；同一开发者编写，最终分区不是独立盲测集。",

@@ -1,5 +1,7 @@
 from dataclasses import asdict
+from contextlib import contextmanager
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -59,6 +61,50 @@ class SearchTests(unittest.TestCase):
         self.assertEqual([m.path for m in result.matches], ["top.txt"])
         self.assertTrue(result.truncated)
 
+    def test_deep_tree_uses_only_one_directory_handle(self):
+        relative = "/".join(["d"] * 40 + ["note.txt"])
+        self.put(relative, "hit DEEP_NORMAL")
+        real_scandir = os.scandir
+        active = 0
+        peak = 0
+
+        @contextmanager
+        def tracked(path):
+            nonlocal active, peak
+            with real_scandir(path) as entries:
+                active += 1
+                peak = max(peak, active)
+                try:
+                    yield entries
+                finally:
+                    active -= 1
+
+        with patch("controlled_search.os.scandir", side_effect=tracked):
+            result = ControlledSearcher(self.reader, max_depth=10000).search("hit")
+        self.assertTrue(result.ok)
+        self.assertFalse(result.truncated)
+        self.assertEqual([m.path for m in result.matches], [relative])
+        self.assertEqual(peak, 1)
+        self.assertEqual(active, 0)
+
+    def test_entry_budget_prevents_opening_queued_directories(self):
+        self.put("child/deep.txt", "hit")
+        real_scandir = os.scandir
+        with patch("controlled_search.os.scandir", wraps=real_scandir) as scan:
+            result = ControlledSearcher(self.reader, max_entries=1).search("hit")
+        self.assertTrue(result.ok)
+        self.assertTrue(result.truncated)
+        self.assertEqual(result.matches, [])
+        self.assertEqual(scan.call_count, 1)
+
+    def test_depth_boundary_includes_files_at_configured_level(self):
+        self.put("child/at.txt", "hit ALLOWED_LEVEL")
+        self.put("child/deeper/beyond.txt", "hit TOO_DEEP")
+        result = ControlledSearcher(self.reader, max_depth=1).search("hit")
+        self.assertTrue(result.ok)
+        self.assertTrue(result.truncated)
+        self.assertEqual([m.path for m in result.matches], ["child/at.txt"])
+
     def test_file_and_entry_limits(self):
         for i in range(3):
             self.put("file{}.txt".format(i), "hit")
@@ -86,6 +132,56 @@ class SearchTests(unittest.TestCase):
                 self.assertFalse(result.ok)
                 self.assertEqual(result.reason_code, "INVALID_QUERY")
                 scan.assert_not_called()
+
+    def test_output_byte_boundary_counts_utf8_and_json_escaping(self):
+        self.put("note.txt", 'hit 中文\t"\\')
+        expected = r'{"path": "note.txt", "line_number": 1, "text": "hit 中文\t\"\\"}'
+        budget = len(expected.encode("utf-8"))
+        self.assertGreater(budget, len(expected))
+        for limit, retained in ((budget - 1, False), (budget, True), (budget + 1, True)):
+            with self.subTest(limit=limit):
+                result = ControlledSearcher(self.reader, max_output_bytes=limit).search("hit")
+                self.assertTrue(result.ok)
+                self.assertEqual(result.truncated, not retained)
+                self.assertEqual(len(result.matches), int(retained))
+                if retained:
+                    actual = json.dumps(asdict(result.matches[0]), ensure_ascii=False)
+                    self.assertEqual(actual, expected)
+                else:
+                    self.assertEqual(result.matches, [])
+
+    def test_output_budget_is_shared_across_matches(self):
+        self.put("note.txt", "hit 中文\nhit 中文")
+        expected = [
+            '{"path": "note.txt", "line_number": 1, "text": "hit 中文"}',
+            '{"path": "note.txt", "line_number": 2, "text": "hit 中文"}',
+        ]
+        total = sum(len(item.encode("utf-8")) for item in expected)
+        for limit, count in ((total - 1, 1), (total, 2)):
+            with self.subTest(limit=limit):
+                result = ControlledSearcher(self.reader, max_output_bytes=limit).search("hit")
+                self.assertTrue(result.ok)
+                self.assertEqual(result.truncated, count == 1)
+                encoded = [json.dumps(asdict(match), ensure_ascii=False) for match in result.matches]
+                self.assertEqual(encoded, expected[:count])
+                self.assertLessEqual(sum(len(item.encode("utf-8")) for item in encoded), limit)
+
+    def test_query_limit_uses_bytes_with_multibyte_text(self):
+        stem = "中" * 341  # 1023 UTF-8字节，字符数不是查询预算。
+        self.put("note.txt", stem + "ab")
+        for suffix in ("", "a"):
+            query = stem + suffix
+            with self.subTest(bytes=len(query.encode("utf-8"))):
+                result = ControlledSearcher(self.reader).search(query)
+                self.assertTrue(result.ok)
+                self.assertFalse(result.truncated)
+                self.assertEqual(len(result.matches), 1)
+        with patch("controlled_search.os.scandir") as scan, patch.object(self.reader, "read_text") as read:
+            result = ControlledSearcher(self.reader).search(stem + "ab")
+        scan.assert_not_called()
+        read.assert_not_called()
+        self.assertFalse(result.ok)
+        self.assertEqual(result.reason_code, "INVALID_QUERY")
 
     def test_bad_encoding_is_skipped_and_no_match_is_success(self):
         (self.root / "binary.txt").write_bytes(b"\xff")
@@ -157,6 +253,50 @@ class SearchTests(unittest.TestCase):
         self.assertTrue(result.ok)
         self.assertEqual(result.matches, [])
         self.assertEqual(result.skipped, 1)
+
+    def test_late_file_audit_failure_discards_previous_matches(self):
+        self.put("a.txt", "hit NORMAL_FIRST")
+        self.put("b.txt", "hit NORMAL_SECOND")
+        real_record = self.audit.record
+        reads = 0
+
+        def record(**entry):
+            nonlocal reads
+            if entry.get("tool", "read_text") == "read_text" and entry["event"] == "decision":
+                reads += 1
+                if reads == 2:
+                    raise OSError("synthetic")
+            return real_record(**entry)
+
+        with patch.object(self.audit, "record", side_effect=record):
+            result = ControlledSearcher(self.reader).search("hit")
+        self.assertEqual(reads, 2)
+        self.assertFalse(result.ok)
+        self.assertEqual(result.reason_code, "AUDIT_ERROR")
+        self.assertEqual(result.matches, [])
+        events = [json.loads(line) for line in self.audit.path.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(events[-1]["reason_code"], "AUDIT_ERROR")
+
+    def test_late_traversal_failure_discards_previous_matches(self):
+        self.put("a.txt", "hit NORMAL_FIRST")
+        self.put("b.txt", "hit NORMAL_SECOND")
+        from controlled_search import _is_link_or_reparse
+        files_seen = 0
+
+        def inspect(path):
+            nonlocal files_seen
+            if path.name in ("a.txt", "b.txt"):
+                files_seen += 1
+                if files_seen == 2:
+                    raise PermissionError("synthetic")
+            return _is_link_or_reparse(path)
+
+        with patch("controlled_search._is_link_or_reparse", side_effect=inspect):
+            result = ControlledSearcher(self.reader).search("hit")
+        self.assertEqual(result.files_checked, 1)
+        self.assertFalse(result.ok)
+        self.assertEqual(result.reason_code, "SEARCH_ERROR")
+        self.assertEqual(result.matches, [])
 
     def test_invalid_limits(self):
         for config in ({"max_depth": -1}, {"max_files": 0}, {"max_entries": True},

@@ -14,6 +14,14 @@ from path_policy import PathDecision
 from search_policy import check_query
 
 
+class _SearchAuditError(OSError):
+    """区分审计失败与文件系统遍历失败，不暴露底层异常信息。"""
+
+
+class _SearchExecutorError(OSError):
+    """执行器违反契约时停止整个搜索，而不是跳过后继续。"""
+
+
 @dataclass(frozen=True)
 class SearchMatch:
     path: str
@@ -64,9 +72,12 @@ class ControlledSearcher:
         result = SearchResult(False, "INVALID_QUERY", "查询须为不含空字节的非空文本，至多1024 UTF-8字节", uuid4().hex)
 
         def log(event, allowed, code):
-            self.reader.audit.record(request_id=result.request_id, tool="search_text",
-                                     event=event, allowed=allowed, reason_code=code,
-                                     elapsed_ms=(perf_counter() - started) * 1000)
+            try:
+                self.reader.audit.record(request_id=result.request_id, tool="search_text",
+                                         event=event, allowed=allowed, reason_code=code,
+                                         elapsed_ms=(perf_counter() - started) * 1000)
+            except OSError as exc:
+                raise _SearchAuditError("搜索审计失败") from exc
 
         valid = check_query(query).allowed
         root = self.reader.policy.workspace
@@ -94,7 +105,7 @@ class ControlledSearcher:
             log("access_decision", native.allowed, native.reason_code)
             return native.allowed
 
-        def walk(directory, depth):
+        def scan_directory(directory, depth, pending):
             nonlocal entries_seen, output_bytes
             # 每个目录在进入时重新检查；仍不能消除随后发生的替换竞态。
             if _is_link_or_reparse(directory):
@@ -119,8 +130,8 @@ class ControlledSearcher:
                     if entry.is_dir(follow_symlinks=False):
                         if depth >= self.max_depth:
                             result.truncated = True
-                        elif walk(path, depth + 1):
-                            return True
+                        else:
+                            pending.append((path, depth + 1))
                         continue
                     if not entry.is_file(follow_symlinks=False):
                         result.skipped += 1
@@ -134,7 +145,9 @@ class ControlledSearcher:
                         continue
                     read = self.reader.read_text(path)
                     if read.reason_code == "AUDIT_ERROR":
-                        raise OSError("逐文件审计失败")
+                        raise _SearchAuditError("逐文件审计失败")
+                    if read.reason_code == "EXECUTOR_ERROR":
+                        raise _SearchExecutorError("逐文件读取契约失败")
                     if not read.ok:
                         result.skipped += 1
                         continue
@@ -152,12 +165,27 @@ class ControlledSearcher:
             return False
 
         try:
-            walk(root, 0)
+            # 待处理目录数受全局 max_entries 约束；每次只打开一个枚举句柄。
+            # 不依赖 Python 调用栈。目录入队后，在真正进入时再次检查权限和链接。
+            pending = [(root, 0)]
+            while pending:
+                if entries_seen >= self.max_entries:
+                    result.truncated = True
+                    break
+                directory, depth = pending.pop()
+                if scan_directory(directory, depth, pending):
+                    break
             result.ok = True
             result.reason_code = "SEARCH_PARTIAL" if result.truncated or result.skipped else "SEARCH_OK"
             result.reason = "搜索完成；部分目标跳过或达到限制" if result.reason_code == "SEARCH_PARTIAL" else "搜索完成"
+        except _SearchExecutorError:
+            result.reason_code, result.reason = "EXECUTOR_ERROR", "读取执行器违反契约，不返回已有匹配"
+            result.matches.clear()
+        except _SearchAuditError:
+            result.reason_code, result.reason = "AUDIT_ERROR", "搜索过程审计失败，不返回已有匹配"
+            result.matches.clear()
         except OSError:
-            result.reason_code, result.reason = "SEARCH_ERROR", "遍历或逐文件审计失败，不返回已有匹配"
+            result.reason_code, result.reason = "SEARCH_ERROR", "遍历或访问检查失败，不返回已有匹配"
             result.matches.clear()
         try:
             log("result", result.ok, result.reason_code)

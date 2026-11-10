@@ -1,5 +1,10 @@
 # 无模型费用的框架集成
 
+资源与故障证据见 [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md)；
+Gateway命名空间、执行位置与后续验收见 [GATEWAY_MAPPING.md](GATEWAY_MAPPING.md)（尚未实现）。
+现有框架构造器继续使用默认本地实现；[有界读取接口](READ_EXECUTOR.md)尚未接入远程provider。
+可选 [真实LocalSandbox读搜桥](LOCAL_PROVIDER.md)已单独验证；结果按框架18项、本地provider17项分组，不算Gateway部署。
+
 ## 已固定的上游
 
 | 框架 | 官方源码及固定提交 | 声明版本 | Python | 许可证 |

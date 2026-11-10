@@ -9,6 +9,7 @@ from uuid import uuid4
 from audit import JsonlAudit
 
 from path_policy import PathInput, PathPolicy
+from read_executor import LocalReadExecutor, ReadExecutor, ReadLimitExceeded, ReadTargetInvalidated
 
 
 @dataclass(frozen=True)
@@ -23,7 +24,7 @@ class ReadResult:
 
 class ControlledReader:
     def __init__(self, workspace: PathInput, max_bytes: int = 64 * 1024,
-                 *, audit: JsonlAudit) -> None:
+                 *, audit: JsonlAudit, executor: Optional[ReadExecutor] = None) -> None:
         if type(max_bytes) is not int or max_bytes <= 0:
             raise ValueError("max_bytes 必须是正整数")
         self.policy = PathPolicy(workspace)
@@ -35,6 +36,11 @@ class ControlledReader:
         else:
             raise ValueError("审计日志必须放在可读取工作目录之外")
         self.audit = audit
+        selected = executor if executor is not None else LocalReadExecutor()
+        # 当前策略使用本机Path语义。远程/虚拟命名空间必须另做双侧检查与执行绑定。
+        if getattr(selected, "namespace", None) != "host" or not callable(getattr(selected, "read_prefix", None)):
+            raise ValueError("当前仅支持可信的host命名空间有界读取执行器")
+        self.executor = selected
 
     def read_text(self, requested_path: PathInput) -> ReadResult:
         started = perf_counter()
@@ -66,13 +72,18 @@ class ControlledReader:
         # 使用与策略相同的本机 Path 语义与固定工作目录，不依赖当前运行目录。
         candidate = path if path.is_absolute() else self.policy.workspace / path
         try:
-            with candidate.open("rb") as stream:
-                # 多读一个字节判断超限，不使用无限制 read()，也不只依赖 stat 大小。
-                data = stream.read(self.max_bytes + 1)
+            # 预算在实际读取端执行；多读一个字节判断超限，不依赖stat大小。
+            data = self.executor.read_prefix(candidate, limit=self.max_bytes + 1)
+        except ReadLimitExceeded:
+            return ReadResult(False, "TOO_LARGE", "执行器读取预算超限，不返回部分内容")
+        except ReadTargetInvalidated:
+            return ReadResult(False, "EXECUTOR_ERROR", "读取执行器目标绑定失效，不返回内容")
         except OSError:
             # 不在返回值中泄漏底层异常里的完整路径等细节。
             return ReadResult(False, "READ_ERROR", "路径允许，但打开或读取文件失败")
 
+        if not isinstance(data, bytes) or len(data) > self.max_bytes + 1:
+            return ReadResult(False, "EXECUTOR_ERROR", "读取执行器违反有界字节返回契约，不返回内容")
         if len(data) > self.max_bytes:
             return ReadResult(False, "TOO_LARGE", "文件超过读取字节上限，不返回部分内容")
         if b"\x00" in data:

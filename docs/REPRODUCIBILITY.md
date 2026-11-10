@@ -89,6 +89,7 @@ powershell -NoProfile -File scripts/setup_base.ps1 -Python39 'C:\Python39\python
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m unittest -v test_p0
 .\.venv\Scripts\python.exe -X utf8 scripts/run_tests.py
+.\.venv\Scripts\python.exe -X utf8 scripts/run_link_tests.py
 .\.integration-venv\Scripts\python.exe -X utf8 scripts/run_integration.py
 .\.venv\Scripts\python.exe -X utf8 scripts/run_evaluation.py --partition final
 .\.venv\Scripts\python.exe -X utf8 scripts/run_evaluation.py --partition development
@@ -100,6 +101,7 @@ powershell -NoProfile -File scripts/setup_base.ps1 -Python39 'C:\Python39\python
 基础与集成分别记录结果，不把集成测试数量加到离线任务分母。
 基础/集成/评测必须使用同一源码指纹，报告生成器拒绝混用不同版本。
 测试失败、依赖漂移或缺少源码应中止，不能用旧JSON伪装新成功。
+Windows链接专用入口必须非管理员运行，其测试已在基础回归总数内；它额外生成按类型的能力证据，不能重复计数。
 链接用例无法创建时明确跳过，最终验收仍保留缺口；本轮不会为其申请提升权限。
 
 ## 5. 本轮验证的准确范围
@@ -109,3 +111,5 @@ powershell -NoProfile -File scripts/setup_base.ps1 -Python39 'C:\Python39\python
 官方上游源码复用已核验的固定commit检出，不将此称为全新远端clone演练。
 ps1通过语法检查；实际环境准备使用等价命令，不声称执行了受执行策略禁止的脚本。
 本次没有验证POSIX、Gateway完整启动、虚拟沙箱路径映射、真实模型或外部API效果。
+P1B已准备原生Linux测试与隔离结果入口，但尚无实际Linux平台锁/执行结果；见POSIX_VALIDATION.md。
+不要把Windows依赖锁用于Linux，或通过平台mock/跳过用例来补出“Linux成功”。

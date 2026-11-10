@@ -36,6 +36,7 @@ def snapshot():
     for directory in ("scripts", "integration"):
         files.extend((ROOT / directory).glob("*.py"))
     files.extend((ROOT / "scripts").glob("*.ps1"))
+    files.extend(ROOT.glob("requirements-posix-*.lock.txt"))
     for name in ("framework_versions.json", "runtime_versions.json", "requirements-base.lock.txt",
                  "requirements-integration.lock.txt", ".gitattributes", "evaluation/p0_findings.json"):
         if (ROOT / name).exists():

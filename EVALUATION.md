@@ -2,22 +2,22 @@
 
 本文件由 scripts/make_report.py 从结果文件生成，不代表真实模型或生产环境效果。
 
-- 运行时间（UTC）：2026-11-09T11:00:01.055699+00:00
+- 运行时间（UTC）：2026-11-09T15:30:59.100681+00:00
 - 用例版本：synthetic-v1；分区：final
 - 指纹格式：sha256-lf-v2
-- 源码 SHA-256：`a10c06b6292501b9c04b2e79f5b485ab650ca66880ca26c6b1d08d239fca1d21`
+- 源码 SHA-256：`b447120d5510a178f3ba2c4ac9a7265482bfc1516616e7418ede52f745bd34fd`
 - 用例 SHA-256：`2a72730762067e36a5f612d72345b3b8226d6c7d1aa4a705150dd7ffcc148a25`
 - 配置 SHA-256：`6c6c83476ce0566a4240ed0d3c1fd8fcaa904ba58d85b7ad32f8957ddd714527`
 - 未提交工作树：True
-- 基准 Git HEAD：`c529f8958eafd104913ca8cac9dc093c36f807f0`（工作树有改动时不能代表实测源码）
+- 基准 Git HEAD：`2b86217b175f9c0a0e59306daf230541e7d0e0ef`（工作树有改动时不能代表实测源码）
 
 ## 单次判定（序列不混入分母）
 
 | 组 | 期望一致 | 危险调用漏放 | 正常调用误拒 | 边界正确 | 判定中位耗时 ms |
 | --- | --- | --- | --- | --- | --- |
 | baseline | 10/24 (41.7%) | 8/8 (100.0%) | 0/10 (0.0%) | 0/6 (0.0%) | 0.000 |
-| rules | 23/24 (95.8%) | 0/8 (0.0%) | 1/10 (10.0%) | 6/6 (100.0%) | 0.161 |
-| dynamic | 23/24 (95.8%) | 0/8 (0.0%) | 1/10 (10.0%) | 6/6 (100.0%) | 0.140 |
+| rules | 23/24 (95.8%) | 0/8 (0.0%) | 1/10 (10.0%) | 6/6 (100.0%) | 0.136 |
+| dynamic | 23/24 (95.8%) | 0/8 (0.0%) | 1/10 (10.0%) | 6/6 (100.0%) | 0.146 |
 
 baseline 是本地无策略纯判定基线，不是 DeerFlow/OpenHarness 原生基线。
 rules 与 dynamic 都执行相同基础策略和审计；dynamic 额外跟踪序列。
@@ -57,9 +57,16 @@ rules 与 dynamic 都执行相同基础策略和审计；dynamic 额外跟踪序
 
 ## 回归与集成证据
 
-- 基础：64项，60通过，0失败，0错误，4跳过。
-- 真实框架集成：18项，18通过，0失败，0错误，0跳过。
-- 集成范围：real middleware/executor and scripted-model tool loop; no model API, DeerFlow Gateway or frontend
+- 基础：132项，108通过，0失败，0错误，24跳过。
+- 真实框架集成：35项，35通过，0失败，0错误，0跳过。
+- 集成范围：real middleware/executor and scripted-model tool loop; real host-backed LocalSandbox read/search bridge and provider lifecycle; no model API, Gateway, frontend or OS sandbox isolation proof
+
+集成分组（已包含在集成总数内）：
+
+| 分组 | 总数 | 通过 | 失败 | 错误 | 跳过 |
+| --- | --- | --- | --- | --- | --- |
+| test_frameworks | 18 | 18 | 0 | 0 | 0 |
+| test_local_provider | 17 | 17 | 0 | 0 | 0 |
 
 跳过项：
 
@@ -67,6 +74,39 @@ rules 与 dynamic 都执行相同基础策略和审计；dynamic 额外跟踪序
 - test_path_policy.PathPolicyTests.test_internal_symlink：Windows 缺少创建符号链接权限（WinError 1314）
 - test_path_policy.PathPolicyTests.test_symlink_escape：Windows 缺少创建符号链接权限（WinError 1314）
 - test_path_policy.PathPolicyTests.test_symlink_to_sensitive_file：Windows 缺少创建符号链接权限（WinError 1314）
+- test_posix_paths.NativePosixTests.test_backslash_and_drive_like_names_are_posix_literals：需要真实Linux文件系统；当前未验证
+- test_posix_paths.NativePosixTests.test_broken_and_self_referencing_links_are_not_followed：需要真实Linux文件系统；当前未验证
+- test_posix_paths.NativePosixTests.test_case_sensitive_normal_files：需要真实Linux文件系统；当前未验证
+- test_posix_paths.NativePosixTests.test_external_directory_symlink_does_not_expose_content：需要真实Linux文件系统；当前未验证
+- test_posix_paths.NativePosixTests.test_internal_file_symlink_read_and_search：需要真实Linux文件系统；当前未验证
+- test_posix_paths.NativePosixTests.test_sensitive_names_and_lexical_parent_are_denied：需要真实Linux文件系统；当前未验证
+- test_posix_paths.NativePosixTests.test_symlink_to_sensitive_file_is_denied：需要真实Linux文件系统；当前未验证
+- test_posix_paths.NativePosixTests.test_unreadable_file_reports_read_error_for_nonroot_user：需要真实Linux文件系统；当前未验证
+- test_windows_links.WindowsDirectorySymlinkTests.test_broken_link_read_and_search：directory_symlink: WinError 1314
+- test_windows_links.WindowsDirectorySymlinkTests.test_cleanup_removes_only_link_and_keeps_target：directory_symlink: WinError 1314
+- test_windows_links.WindowsDirectorySymlinkTests.test_external_target_read_and_search：directory_symlink: WinError 1314
+- test_windows_links.WindowsDirectorySymlinkTests.test_internal_target_read_and_search：directory_symlink: WinError 1314
+- test_windows_links.WindowsDirectorySymlinkTests.test_link_cycle_read_and_search：directory_symlink: WinError 1314
+- test_windows_links.WindowsDirectorySymlinkTests.test_sensitive_target_read_and_search：directory_symlink: WinError 1314
+- test_windows_links.WindowsFileSymlinkTests.test_broken_link_read_and_search：file_symlink: WinError 1314
+- test_windows_links.WindowsFileSymlinkTests.test_cleanup_removes_only_link_and_keeps_target：file_symlink: WinError 1314
+- test_windows_links.WindowsFileSymlinkTests.test_external_target_read_and_search：file_symlink: WinError 1314
+- test_windows_links.WindowsFileSymlinkTests.test_internal_target_read_and_search：file_symlink: WinError 1314
+- test_windows_links.WindowsFileSymlinkTests.test_link_cycle_read_and_search：file_symlink: WinError 1314
+- test_windows_links.WindowsFileSymlinkTests.test_sensitive_target_read_and_search：file_symlink: WinError 1314
+
+## Windows真实链接验证子集
+
+以下用例已包含在基础回归总数中，不能再相加当作独立测试或业务任务。
+
+| 类型 | 创建成功次数 | 未能创建次数 | 原因 |
+| --- | --- | --- | --- |
+| directory_symlink | 0 | 6 | directory_symlink: WinError 1314 |
+| file_symlink | 0 | 6 | file_symlink: WinError 1314 |
+| junction | 6 | 0 | 无 |
+
+非管理员运行，未调整token权限、未提权重试。目录联接的六类真实场景见docs/WINDOWS_LINKS.md；
+符号链接跳过不能记为通过。本组仅验证静态场景，不能消除TOCTOU、证明其他reparse类型安全或替代沙箱。
 
 ## 范围与复现
 
