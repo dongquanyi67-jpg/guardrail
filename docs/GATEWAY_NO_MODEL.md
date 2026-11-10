@@ -1,6 +1,7 @@
 # Gateway 无模型可复现版本（Windows，2026-11-10）
 
 本版本验证固定DeerFlow原生应用的完整调用链：HTTP → 原生认证/路由权限 → 原生lead-agent装配、RBAC与人工确认 → 护栏扩展 → 本地桥 → 真实LocalSandbox → 受控结果。
+已有环境的一条命令演示与逐项结果查看见[GATEWAY_DEMO.md](GATEWAY_DEMO.md)；使用独立输出目录保留发布证据。
 使用脚本化模型替身，未调用模型API；不是模型能力、抗提示注入或生产环境安全评测。
 
 ## 固定版本与范围

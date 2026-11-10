@@ -4,6 +4,7 @@ Agent 工具调用安全中间件开发与评测项目。当前实现框架无�
 已有固定版本 DeerFlow/OpenHarness 受控读搜集成，以及限定Windows演示配置下的真实Gateway HTTP装配验证；未进行真实模型评测、远程provider或生产部署验收。
 
 Gateway无模型版本的安装、实际工具/路由清单、17项HTTP验收与限制见 [GATEWAY_NO_MODEL.md](docs/GATEWAY_NO_MODEL.md)。
+环境准备完成后，一条命令演示真实HTTP调用、敏感拒绝、原生确认和审计关联，见[Gateway演示步骤](docs/GATEWAY_DEMO.md)。确认操作由脚本提交，未调用模型API。
 
 项目安排见 [PROJECT_PLAN.md](PROJECT_PLAN.md)，实际进度见 [PROGRESS.md](PROGRESS.md)。
 
